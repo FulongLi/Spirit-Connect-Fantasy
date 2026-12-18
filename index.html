@@ -4,12 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>灵接幻想档案</title>
-    <meta name="description" content="灵接幻想小说档案的沉浸式展示原型。" />
-    <link rel="stylesheet" href="styles.css?v=20261115-3" />
+    <meta name="description" content="李富龙的科幻小说、番外、梦境手稿与人物图谱。" />
+    <link rel="stylesheet" href="styles.css?v=20261218-b" />
+    <link rel="stylesheet" href="library.css?v=1">
+    <script defer src="sky.js"></script>
   </head>
   <body data-theme="night" data-lang="zh">
     <canvas id="scene" aria-label="灵接幻想环形档案舱场景"></canvas>
-    <noscript><p class="noscript-note">灵接幻想档案需要启用 JavaScript。可直接阅读：<a href="novels/dark-moon/">月球暗面</a> · <a href="novels/whale-fall/">巨鲸陨落</a></p></noscript>
+    <noscript><p class="noscript-note">灵接幻想档案需要启用 JavaScript。可直接阅读：<a href="novels/dark-moon/">月球暗面</a> · <a href="novels/whale-fall/">巨鲸陨落</a> · <a href="grand-dreams/">宏大梦集</a></p></noscript>
 
     <main id="scroll-stage">
       <div class="scroll-space"></div>
@@ -19,6 +21,7 @@
       <div class="brand" data-i18n="brand">灵接幻想</div>
       <nav class="nav">
         <a href="#archive-grid" data-i18n="navOverview">档案总览</a>
+        <a href="#grand-dreams" data-zh="宏大梦集" data-en="Grand Dreams">宏大梦集</a>
         <a href="#storylines" data-i18n="navStory">故事线</a>
       </nav>
       <div class="toolbar" aria-label="Display controls">
@@ -38,8 +41,11 @@
     </div>
 
     <section class="chapter chapter-intro is-visible" data-chapter="intro">
+      <div class="orrery" aria-hidden="true"></div>
       <p class="eyebrow" data-i18n="introEyebrow">另一个世界 · 叙事档案馆</p>
       <h1 data-i18n="introTitle">灵接幻想</h1>
+      <div class="bookplate">FULONG LI</div>
+      <a class="enter" href="#archive-grid" data-zh="翻阅馆藏" data-en="Browse collection">翻阅馆藏</a>
     </section>
 
     <section class="chapter book-panel" data-book-panel>
@@ -67,6 +73,7 @@
         </p>
         <div class="archive-tabs" role="group" aria-labelledby="archive-title">
           <button type="button" class="is-active" data-final-view="archive" aria-controls="final-archive" aria-pressed="true">书卷总览</button>
+          <button type="button" data-final-view="dreams" aria-controls="final-dreams" aria-pressed="false">宏大梦集</button>
           <button type="button" data-final-view="extras" aria-controls="final-extras" aria-pressed="false">番外</button>
           <button type="button" data-final-view="storyline" aria-controls="final-storyline" aria-pressed="false">故事线</button>
           <button type="button" data-final-view="graph" aria-controls="final-graph" aria-pressed="false">关系图谱</button>
@@ -74,6 +81,18 @@
         <div class="final-view is-active" id="final-archive">
           <div class="archive-grid" id="archive-list"></div>
         </div>
+        <section class="final-view" id="final-dreams">
+          <a class="dream" href="grand-dreams/">
+            <div class="lake" aria-hidden="true"></div>
+            <div class="leaf">
+              <span class="eyebrow" data-zh="GD–001　·　草稿" data-en="GD–001　·　Draft">GD–001　·　草稿</span>
+              <h3 data-zh="银杏落水之时" data-en="When Ginkgo Leaves Touch the Water">银杏落水之时</h3>
+              <time datetime="2026-12-18">18 XII 2026</time>
+              <p data-zh="我们原本只是想知道，把灯光打在银杏叶上，夜里会不会更亮。后来，整片天空变成了一块屏幕。" data-en="We wanted to see if ginkgo leaves could make a lamp shine brighter. Then the entire sky turned into a screen."></p>
+              <span class="read" data-zh="阅读手稿　→" data-en="Read in Chinese　→">阅读手稿　→</span>
+            </div>
+          </a>
+        </section>
         <section class="final-view side-stories" id="final-extras" aria-labelledby="side-stories-title">
           <h3 id="side-stories-title" data-i18n="sideStoriesTitle">故事支线</h3>
           <div class="archive-grid" id="side-story-list"></div>
@@ -110,6 +129,22 @@
         }
       }
     </script>
-    <script type="module" src="app.js?v=20261115-3"></script>
+    <script type="module">
+      import("./app.js?v=20261218-b").catch(error => {
+        console.warn("Archive scene unavailable", error);
+        document.body.classList.add("no-webgl");
+        document.querySelector(".overview").classList.add("is-visible");
+        document.querySelector(".chapter-intro").hidden = true;
+        document.querySelector(".archive-tabs").hidden = true;
+        document.querySelector("#archive-title").textContent = "宏大梦集";
+        document.querySelector(".overview-lead").hidden = true;
+        document.querySelectorAll(".final-view").forEach(view => view.classList.remove("is-active"));
+        document.querySelector("#final-dreams").classList.add("is-active");
+        document.querySelector(".dream p").textContent = document.querySelector(".dream p").dataset.zh;
+        const nav = document.querySelector(".nav");
+        nav.innerHTML = '<a href="novels/dark-moon/">月球暗面</a><a href="novels/whale-fall/">巨鲸陨落</a><a href="grand-dreams/">宏大梦集</a>';
+        document.querySelector(".toolbar").hidden = true;
+      });
+    </script>
   </body>
 </html>

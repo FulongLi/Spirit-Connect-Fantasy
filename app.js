@@ -28,7 +28,7 @@ const books = [
     glyph: { zh: "鲸", en: "WF" },
     title: { zh: "巨鲸陨落", en: "Whale Fall" },
     tagline: { zh: "法厄同证词", en: "Phaeton Testimony" },
-    status: { zh: "阅读稿已接入", en: "Reading Draft Added" },
+    status: { zh: "可阅读", en: "Reading draft" },
     theme: { zh: "文明遗产 · 鲸歌回声", en: "Civilization Relic · Whale Echo" },
     accent: "#4da3ff",
     cover: { zh: "assets/web/WF_cn.jpg", en: "assets/web/WF_en.jpg" },
@@ -145,16 +145,16 @@ const uiText = {
     day: "白天",
     night: "夜间",
     enter: "进入小说档案",
-    introEyebrow: "另一个世界 · 叙事档案馆",
+    introEyebrow: "SPIRIT CONNECT FANTASY",
     introTitle: "灵接幻想",
     introBody:
       "六座灵接舱，六本正在醒来的书。镜头会从中央环形大厅进入每一座舱，展示书卷封面、核心概念与后续阅读入口。",
-    archiveEyebrow: "档案索引",
-    archiveTitle: "灵接幻想书卷序列",
+    archiveEyebrow: "星际图书馆",
+    archiveTitle: "书卷总览",
     archiveLead:
-      "已上线的作品可直接阅读，筹备中的作品可查看简介。",
+      "阅读已上线的小说，或先睹新作预告。",
     sideStoriesTitle: "故事支线",
-    views: { archive: "书卷总览", extras: "番外", storyline: "故事线", graph: "关系图谱" },
+    views: { archive: "书卷总览", dreams: "宏大梦集", extras: "番外", storyline: "故事线", graph: "关系图谱" },
     graphTip: "拖拽视图 · 悬停高亮 · 点击节点查看说明",
     storyHint: "故事线正在生成……点击任意节点查看事件。",
     graphHint: "点击节点查看说明；悬停可高亮它的所有连接。",
@@ -172,16 +172,16 @@ const uiText = {
     day: "Day",
     night: "Night",
     enter: "Open archive",
-    introEyebrow: "Another World · Narrative Archive",
+    introEyebrow: "THE INTERSTELLAR LIBRARY",
     introTitle: "Spirit Connect Fantasy",
     introBody:
       "Six connection cabins. Six books waking in sequence. The camera moves from the central ring to each cabin, revealing covers, concepts, and reading entry points.",
-    archiveEyebrow: "ARCHIVE INDEX",
-    archiveTitle: "Spirit Connect Fantasy Book Sequence",
+    archiveEyebrow: "INTERSTELLAR LIBRARY",
+    archiveTitle: "The Collection",
     archiveLead:
       "Read published works or browse previews of books in development.",
     sideStoriesTitle: "Side Stories",
-    views: { archive: "Archive", extras: "Spin-offs", storyline: "Story Lines", graph: "Relation Graph" },
+    views: { archive: "Archive", dreams: "Grand Dreams", extras: "Spin-offs", storyline: "Story Lines", graph: "Relation Graph" },
     graphTip: "Drag view · Hover to highlight · Click a node",
     storyHint: "The line is drawing... click any node to read the event.",
     graphHint: "Click a node to read about it; hover to light up its connections.",
@@ -235,7 +235,7 @@ const storyBooks = [
     accent: "#7c4dff",
     title: { zh: "巨鲸陨落", en: "Whale Fall" },
     tagline: { zh: "法厄同证词", en: "Phaeton Testimony" },
-    status: { zh: "阅读稿已接入", en: "Reading Draft Added" },
+    status: { zh: "可阅读", en: "Reading draft" },
     nodes: [
       { zh: ["尸山之上", "查理在一具陌生的身体里醒来，站在尸体堆成的山上。"], en: ["Mountain of the Dead", "Charlie wakes in a stranger's body, standing on a mountain of corpses."] },
       { zh: ["巨鲸从天而降", "天空开始震动。一头燃烧的巨鲸自高空坠落，像星舰，也像文明的记忆。"], en: ["The Whale Falls", "The sky shudders. A burning whale descends like a starship and a civilization's memory."] },
@@ -397,7 +397,7 @@ let frameTimeAvg = 16.7;
 let frameSamples = 0;
 let lastQualityCheck = 0;
 const domCache = new Map();
-const VIEW_HASHES = { archive: "#archive-grid", extras: "#extras", storyline: "#storylines", graph: "#relations" };
+const VIEW_HASHES = { archive: "#archive-grid", dreams: "#grand-dreams", extras: "#extras", storyline: "#storylines", graph: "#relations" };
 
 const SECTIONS = 12;
 const textureLoader = new THREE.TextureLoader();
@@ -1016,6 +1016,12 @@ function wireControls() {
   els.finalViewButtons.forEach((btn) => {
     btn.addEventListener("click", () => showFinalView(btn.dataset.finalView, { updateHash: true }));
   });
+  document.querySelectorAll(".enter, .nav a[href='#grand-dreams']").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      jumpToFinal(viewFromHash(link.hash));
+    });
+  });
   window.addEventListener("hashchange", applyLocationView);
   els.navOverview.addEventListener("click", (ev) => {
     ev.preventDefault();
@@ -1042,7 +1048,8 @@ function applyLanguage(next) {
   if (els.introBody) els.introBody.textContent = copy.introBody;
   els.archiveEyebrow.textContent = copy.archiveEyebrow;
   els.archiveTitle.textContent = copy.archiveTitle;
-  els.archiveLead.textContent = copy.archiveLead;
+  document.querySelectorAll("[data-zh]").forEach(el => el.textContent = el.dataset[language]);
+  updateArchiveHeading(document.querySelector("[data-final-view].is-active").dataset.finalView);
   els.sideStoriesTitle.textContent = copy.sideStoriesTitle;
   els.graphTip.textContent = copy.graphTip;
   els.footerCopy.textContent = copy.footerCopy;
@@ -1111,7 +1118,7 @@ function archiveBookItem(book) {
   return {
     title: book.title[language] || book.title.zh,
     status: (book.archiveStatus || book.status)[language],
-    description: book.description[language],
+    description: (book.tagline || book.description)[language],
     cover: getCover(book),
     link: bookLinkFor(book.link),
   };
@@ -1134,6 +1141,7 @@ function renderArchiveCards(list, items) {
 }
 
 function viewFromHash(hash) {
+  if (hash === VIEW_HASHES.dreams) return "dreams";
   if (hash === VIEW_HASHES.extras) return "extras";
   if (hash === "#storylines" || hash === "#storyline") return "storyline";
   if (hash === "#relations" || hash === "#graph") return "graph";
@@ -1152,7 +1160,16 @@ function applyLocationView() {
   if (view) jumpToFinal(view);
 }
 
+function updateArchiveHeading(view) {
+  const copy = uiText[language];
+  els.archiveTitle.textContent = view === "archive" ? copy.archiveTitle : copy.views[view];
+  els.archiveLead.textContent = view === "archive" ? copy.archiveLead : "";
+  els.archiveLead.hidden = view !== "archive";
+}
+
 function showFinalView(view, { updateHash = false } = {}) {
+  updateArchiveHeading(view);
+  overview.scrollTop = 0;
   els.finalViewButtons.forEach((btn) => {
     const active = btn.dataset.finalView === view;
     btn.classList.toggle("is-active", active);
