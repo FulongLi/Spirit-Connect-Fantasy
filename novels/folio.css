@@ -1,3 +1,4 @@
+@import url("../fonts/typography.css");
 /* Shared by the book jackets, chapter lists, bilingual text and forthcoming books. */
 body[data-theme] {
   --ink:#f6eddb; --soft-ink:#dfdad0; --muted:#bdb7ac;
@@ -17,7 +18,6 @@ body[data-theme]::before,body[data-theme]::after {display:none}
 body[data-theme] .reader-topbar {
   background:var(--void);border-bottom:1px solid var(--line);box-shadow:none;
 }
-body[data-theme] .reader-topbar :is(.reader-brand,.reader-nav a),
 body[data-theme] .eyebrow {color:var(--amber);font-weight:500;letter-spacing:.14em}
 body[data-theme] .toolbar .segmented,body[data-theme] .toolbar button {
   font:13px var(--serif);color:var(--soft-ink);background:transparent;border-color:var(--line);box-shadow:none;
@@ -77,6 +77,5 @@ body.preview main a {color:var(--amber);text-underline-offset:6px}
   body[data-theme]:not(.index-page,.preview) main {font-size:17px}
   body[data-theme] .reader-nav {margin-left:auto}
   body[data-theme] .reader-topbar {gap:8px;padding:12px 5%}
-  body[data-theme] .reader-topbar :is(.reader-brand,.reader-nav a){font-size:11px;letter-spacing:.035em}
   body[data-theme] .hero-copy {padding-inline:6px}
 }

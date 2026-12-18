@@ -1,3 +1,4 @@
+@import url("fonts/typography.css");
 :root{--serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif}
 body[data-theme]{--gold:#825822;--paper:#f7f1e4;--ink:#162437;--muted:#545454;--line:#ac906a66;--blue:var(--gold)}
 body[data-theme=night]{--gold:#dfbd80;--paper:#091423;--ink:#f6eddb;--muted:#c6c2b9;--line:#d6b78447}

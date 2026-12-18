@@ -1,0 +1,73 @@
+@import url("FolioDisplay.css");
+@import url("FolioControls.css");
+
+/* Only the recurring titles and controls are subsetted. Prose keeps a full CJK family. */
+:root {
+  --folio-display: Georgia, FolioDisplay, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --folio-ui: FolioControls, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+body[data-theme] :is(.topbar .brand,.reader-topbar .reader-brand) {
+  font:700 19px/1.35 var(--folio-display);
+  letter-spacing:.15em;
+  color:var(--gold,var(--amber));
+  text-shadow:none;
+  white-space:nowrap;
+}
+body[data-theme] :is(.brand,.reader-brand)::before {
+  content:"✦";
+  display:inline-block;
+  font:normal .74em Georgia,serif;
+  margin-right:.7em;
+  vertical-align:.12em;
+}
+body[data-theme][data-lang=en] :is(.topbar .brand,.reader-topbar .reader-brand) {
+  font-size:15px;
+  letter-spacing:.085em;
+  text-transform:capitalize;
+}
+body[data-theme] :is(.chapter-intro h1,.overview h2,.book-copy h2,.archive-card strong,.dream h3,.hero-copy h1,.catalog-heading h2),
+html body.preview[data-theme] main h1,body.reader[data-theme] main h1 {
+  font-family:var(--folio-display);
+  font-weight:700;
+}
+body[data-theme] .topbar .nav {gap:clamp(18px,2.1vw,34px)}
+body[data-theme] :is(.topbar .nav a,.reader-topbar .reader-nav a,.archive-tabs button,.hero-actions a,.chapter-nav a,.nav a,.reader-support a,.archive-card-link,.archive-card-status,.read),
+body.reader[data-theme] :is(nav a,nav button,main>a) {
+  font:500 15px/1.5 var(--folio-ui);
+  letter-spacing:.055em;
+  text-transform:none;
+}
+body[data-theme] .reader-topbar .reader-nav a {color:var(--ink);font-weight:500;letter-spacing:.055em}
+body[data-theme] :is(.topbar .nav a,.reader-topbar .reader-nav a):hover {color:var(--gold,var(--amber))}
+body[data-theme] .toolbar .segmented button,
+body[data-theme] :is(.graph-chip,.story-book,.sp-name,.meta-row,.graph-tip) {
+  font:500 13px/1.4 var(--folio-ui);letter-spacing:.03em;
+}
+body[data-theme] .overview .archive-tabs button {font-size:16px;letter-spacing:.065em}
+body[data-theme] .overview .archive-tabs button.is-active {color:var(--gold);font-weight:600}
+body[data-theme] .archive-card :is(.archive-card-link,.archive-card-status){font-size:13px}
+body[data-theme] .reader-topbar .reader-nav {padding-left:20px;border-left:1px solid var(--line)}
+body[data-theme] .topbar .nav a,body[data-theme] .reader-topbar .reader-nav a {font-size:14px}
+@media (max-width:1000px) {
+  body[data-theme][data-lang=en] :is(.topbar .brand,.reader-topbar .reader-brand) {font-size:13px;letter-spacing:.035em}
+  body[data-theme] .topbar .nav {gap:16px}
+}
+@media (max-width:820px) {
+  body[data-theme] :is(.topbar .brand,.reader-topbar .reader-brand){font-size:17px;letter-spacing:.1em}
+  body[data-theme] .reader-topbar .reader-nav {padding-left:0;border:0}
+  body[data-theme] .overview .archive-tabs button {font-size:14px;letter-spacing:.02em}
+  body[data-theme] .topbar .nav a {font-size:14px;letter-spacing:.04em}
+  body[data-theme] .topbar {padding-bottom:14px}
+  body[data-theme][data-lang=en] .topbar .brand {white-space:normal;max-width:130px;font-size:12px;line-height:1.2}
+  body[data-lang=en] .topbar .brand::before {display:none}
+  body[data-theme] .toolbar .segmented button {font-size:13px}
+}
+@media (max-width:380px) {
+  body[data-theme] .overview .archive-tabs {gap:4px 6px;justify-content:space-between}
+  body[data-theme] .overview .archive-tabs button {font-size:13px;letter-spacing:0}
+  body[data-theme] .topbar .segmented button {min-width:34px;padding:0 5px}
+  body[data-theme][data-lang=en] .topbar .brand {max-width:122px}
+  body[data-theme] .reader-topbar .reader-nav a {font-size:13px}
+  body[data-theme][data-lang=en] .reader-topbar .reader-brand {font-size:12px;letter-spacing:.02em}
+  body[data-theme] .nav a {font-size:13px;letter-spacing:0}
+}
