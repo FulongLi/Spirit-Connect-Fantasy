@@ -11,6 +11,10 @@
 - [阅读《巨鲸陨落》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/whale-fall/)
 - [《黑潮时代》预告](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/black-tide-era/)
 
+## 创作档案
+
+[Grand Dreams · 宏梦集](grand-dreams/) 收录第一人称梦境记录。可以从 [GD-001《银杏落水之时》](grand-dreams/dreams/GD-001.md) 开始读。
+
 ## 关于作者
 
 李富龙（Fulong Li）是《灵接幻想》系列的作者。他从自己的梦境记录出发，写下发生在同一宇宙中的科幻故事。 [GitHub](https://github.com/FulongLi)
