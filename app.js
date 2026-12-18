@@ -4,7 +4,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { createSpiritConnectionPodKit } from "./src/scene/SpiritConnectionPod.js";
+import { createSpiritConnectionPodKit } from "./src/scene/SpiritConnectionPod.js?v=7";
 
 const books = [
   {

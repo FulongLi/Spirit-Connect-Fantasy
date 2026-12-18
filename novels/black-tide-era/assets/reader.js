@@ -54,6 +54,7 @@
 
   function setTheme(theme) {
     document.body.dataset.theme = theme;
+    localStorage.setItem("spiritConnectTheme", theme);
     themeButtons.forEach((button) => {
       const active = button.dataset.mode === theme;
       button.classList.toggle("is-active", active);
@@ -71,7 +72,7 @@
 
   const requestedLang = new URLSearchParams(window.location.search).get("lang") ||
     localStorage.getItem("blackTideEraLang") || localStorage.getItem("spiritConnectLang");
-  const preferredTheme = localStorage.getItem("blackTideEraTheme") || localStorage.getItem("spiritConnectTheme");
+  const preferredTheme = localStorage.getItem("spiritConnectTheme") || localStorage.getItem("blackTideEraTheme");
   setLanguage(requestedLang === "en" ? "en" : "zh");
   setTheme(preferredTheme === "day" ? "day" : "night");
 })();

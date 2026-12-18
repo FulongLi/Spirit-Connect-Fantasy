@@ -57,10 +57,11 @@
   const path = window.location.pathname;
   const requestedLang = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("darkMoonLang") || localStorage.getItem("spiritConnectLang");
   const currentLang = path.includes("/en_html/") ? "en" : path.includes("/zh_html/") ? "zh" : requestedLang === "en" || requestedLang === "zh" ? requestedLang : "zh";
-  const currentTheme = localStorage.getItem("darkMoonTheme") || document.body.dataset.theme || "night";
+  const currentTheme = localStorage.getItem("spiritConnectTheme") || localStorage.getItem("darkMoonTheme") || document.body.dataset.theme || "night";
 
   function setTheme(theme) {
     document.body.dataset.theme = theme;
+    localStorage.setItem("spiritConnectTheme", theme);
     localStorage.setItem("darkMoonTheme", theme);
     document.querySelectorAll("[data-mode]").forEach((button) => {
       button.classList.toggle("is-active", button.dataset.mode === theme);
@@ -117,7 +118,7 @@
     topbar.innerHTML = `
       <a class="reader-brand" href="${isIndex ? "../../" : "../../../"}">${copy[currentLang].brand}</a>
       <nav class="reader-nav" aria-label="Reader navigation">
-        <a href="${isIndex ? "../../" : "../index.html"}">${isIndex ? copy[currentLang].archive : copy[currentLang].index}</a>
+        <a href="${isIndex ? "../../#archive-grid" : "../index.html"}">${isIndex ? copy[currentLang].archive : copy[currentLang].index}</a>
       </nav>
       <div class="toolbar" aria-label="Display controls">
         <div class="segmented" aria-label="Language">
