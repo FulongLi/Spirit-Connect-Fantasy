@@ -1,4 +1,4 @@
-@import url("../fonts/typography.css");
+@import url("../fonts/typography.css?v=4");
 /* Shared by the book jackets, chapter lists, bilingual text and forthcoming books. */
 body[data-theme] {
   --ink:#f6eddb; --soft-ink:#dfdad0; --muted:#bdb7ac;
@@ -14,7 +14,7 @@ html body[data-theme=day] {
   --void:#f7f1e4;--deep:#eee6d6;--panel:#f6efdf;
   --line:#97754b42;--line-strong:#97754b91;--amber:#825822;
 }
-body[data-theme]::before,body[data-theme]::after {display:none}
+body[data-theme]:not(.index-page)::before,body[data-theme]:not(.index-page)::after {display:none}
 body[data-theme] .reader-topbar {
   background:var(--void);border-bottom:1px solid var(--line);box-shadow:none;
 }

@@ -1,5 +1,6 @@
-@import url("FolioDisplay.css");
-@import url("FolioControls.css");
+@import url("FolioCaption.css");
+@import url("FolioDisplay.css?v=4");
+@import url("FolioControls.css?v=4");
 
 /* Only the recurring titles and controls are subsetted. Prose keeps a full CJK family. */
 :root {
@@ -70,4 +71,87 @@ body[data-theme] .topbar .nav a,body[data-theme] .reader-topbar .reader-nav a {f
   body[data-theme] .reader-topbar .reader-nav a {font-size:13px}
   body[data-theme][data-lang=en] .reader-topbar .reader-brand {font-size:12px;letter-spacing:.02em}
   body[data-theme] .nav a {font-size:13px;letter-spacing:0}
+}
+
+/* Editorial captions are typeset independently from navigation and prose. */
+:root{
+  --caption:Georgia,FolioCaption,"Songti SC","Noto Serif CJK SC",serif;
+}
+body[data-theme] .chapter-intro a.enter{
+  font:700 17px/1.6 var(--folio-display);letter-spacing:.18em;
+  text-decoration:none;border-bottom:1px solid var(--line);padding:6px 12px;
+}
+body[data-theme] .chapter-intro a.enter:hover{border-color:currentColor}
+body[data-theme] .overview .archive-card p,
+body[data-theme] .overview .overview-lead,
+body[data-theme] .hero-copy .support-note,
+body[data-theme] main .reader-support,
+body[data-theme] main .reader-support a {
+  font:400 16px/1.85 var(--caption);
+  letter-spacing:.035em;
+  text-wrap:pretty;
+}
+body[data-theme] .hero-copy .support-note a,body[data-theme] main .reader-support a {
+  font-style:italic;color:var(--amber);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong);
+}
+body[data-theme] :is(.catalog-heading,.soundtrack-heading,.hero-copy,.overview-inner) > .eyebrow,
+body[data-theme] .book-copy #book-kicker {
+  font:700 14px/1.7 var(--folio-display);
+  letter-spacing:.16em;color:var(--gold,var(--amber));
+}
+body[data-theme] .book-copy #book-kicker,body[data-theme] .hero-copy > .eyebrow{
+  font:400 16px/1.7 var(--caption);letter-spacing:.07em;
+}
+body[data-theme] .book-copy .meta-row,
+body[data-theme] .book-copy .primary-link,
+body[data-theme] .sp-list button,body[data-theme] .sp-name,
+body[data-theme] .story-detail-meta,body[data-theme] .story-book span:last-child {
+  font:500 14px/1.6 var(--folio-ui);letter-spacing:.035em;
+}
+body[data-theme] .site-footer{font:400 12px/1.6 var(--caption);letter-spacing:.1em}
+body[data-theme] .story-book strong {font:700 17px/1.55 var(--folio-display)}
+body[data-theme] .story-label {font:400 14px var(--folio-ui);fill:#f7efde}
+body[data-theme] .story-branch-label {font:400 14px var(--folio-ui);fill:#dfbf86;text-transform:none;letter-spacing:.02em}
+body[data-theme] .story-node:is(:focus,:hover,.is-active) .story-dot {stroke:#ffe3a3;stroke-width:2}
+@media(max-width:660px){
+ body[data-theme] .overview .archive-card p,body[data-theme] .hero-copy .support-note,
+ body[data-theme] main .reader-support,body[data-theme] main .reader-support a,
+ body[data-theme] .overview .overview-lead {font-size:15px}
+ body[data-theme] .site-footer{font-size:11px}
+}
+
+/* The two offset masks follow the original Spirit Connect mark in both themes. */
+body[data-theme] .overview-inner{position:relative;isolation:isolate}
+body[data-theme] .overview-inner::before,body[data-theme] .overview-inner::after,
+body.index-page::before,body.index-page::after,body.preview::before,body.preview::after,
+body.reader::before,body.reader::after{
+  content:"";display:block;pointer-events:none;position:fixed;inset:10vh 6vw auto auto;
+  width:clamp(240px,33vw,550px);aspect-ratio:44/36;height:auto;z-index:-1;
+  background:#c2d3ec;opacity:.058;
+  -webkit-mask:url("../assets/spirit-connect-logo.svg") center/contain no-repeat;
+  mask:url("../assets/spirit-connect-logo.svg") center/contain no-repeat;
+}
+body[data-theme] .overview-inner::before,body[data-theme] .overview-inner::after{
+  position:absolute;inset:-2px 1% auto auto;width:clamp(225px,27vw,390px);
+}
+body[data-theme] .overview-inner::after,body.index-page::after,body.preview::after,body.reader::after{
+  background:#030a13;opacity:.57;transform:translate(-2px,-2px);
+}
+body[data-theme=day] .overview-inner::before,body[data-theme=day]:is(.index-page,.preview,.reader)::before{background:white;opacity:.83}
+body[data-theme=day] .overview-inner::after,body[data-theme=day]:is(.index-page,.preview,.reader)::after{background:#988360;opacity:.17}
+body:is(.index-page,.preview,.reader){isolation:isolate}
+@media(max-width:660px){
+  body[data-theme] .overview-inner::before,body[data-theme] .overview-inner::after{
+    width:126px;top:-6px;right:1%;
+  }
+  body.index-page::before,body.index-page::after,body.preview::before,body.preview::after,
+  body.reader::before,body.reader::after {width:155px;top:15vh;right:2%}
+}
+html body.index-page::before,html body.index-page::after{box-shadow:none;border:none;border-radius:0}
+body[data-theme] .chapter-intro .eyebrow,body[data-theme] .bookplate{
+  font:500 13px/1.6 Georgia,serif;letter-spacing:.25em;
+}
+@media(max-width:540px){
+  body[data-theme] .chapter-intro .eyebrow,body[data-theme] .bookplate{font-size:11px;letter-spacing:.19em}
+  body[data-theme] .chapter-intro .enter{font-size:16px}
 }

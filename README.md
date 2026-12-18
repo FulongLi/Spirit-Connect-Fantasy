@@ -13,7 +13,7 @@
 
 ## 创作档案
 
-[Grand Dreams · 宏梦集](grand-dreams/) 收录第一人称梦境记录。可以从 [GD-001《银杏落水之时》](grand-dreams/dreams/GD-001.md) 开始读。
+[Grand Dreams · 宏大梦境](grand-dreams/) 收录第一人称梦境记录。可以从 [GD-001《银杏落水之时》](grand-dreams/dreams/GD-001.md) 开始读。
 
 ## 关于作者
 
