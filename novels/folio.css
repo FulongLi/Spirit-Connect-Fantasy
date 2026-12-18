@@ -1,4 +1,4 @@
-@import url("../fonts/typography.css?v=4");
+@import url("../fonts/typography.css?v=5");
 /* Shared by the book jackets, chapter lists, bilingual text and forthcoming books. */
 body[data-theme] {
   --ink:#f6eddb; --soft-ink:#dfdad0; --muted:#bdb7ac;
