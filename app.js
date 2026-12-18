@@ -1,3 +1,4 @@
+import { solarAtlas } from "./solar.js?v=1";
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
@@ -194,7 +195,7 @@ const uiText = {
 
 const storyBooks = [
   {
-    id: "moon",
+    id: "moon", location: {body:"moon", name:{zh:"月球",en:"Moon"}},
     bookId: "dark-moon",
     glyph: "月",
     accent: "#00e5ff",
@@ -229,7 +230,7 @@ const storyBooks = [
     ],
   },
   {
-    id: "whale",
+    id: "whale", location: {body:"belt", name:{zh:"法厄同带",en:"Phaeton Belt"},below:true},
     bookId: "whale-fall",
     glyph: "鲸",
     accent: "#7c4dff",
@@ -1194,35 +1195,26 @@ function storyNodeText(node) {
   return { t: pair[0], d: pair[1] };
 }
 
-function getStoryCover(book) {
-  const source = books.find((item) => item.id === book.bookId);
-  return source ? getCover(source) : "";
-}
 
 function buildStoryline() {
   if (!storyEls.list || !storyEls.canvas) return;
   const copy = uiText[language];
-  storyEls.list.innerHTML = "";
-  storyBooks.forEach((book) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `story-book ${book === selectedStoryBook ? "is-active" : ""}`;
-    button.style.color = book.accent;
-    const storyCover = getStoryCover(book);
-    button.innerHTML = `
-      <span class="story-book-cover" style="background-image:url('${storyCover}')"></span>
-      <span><strong>${book.title[language] || book.title.zh}</strong><span>${book.subtitle[language] || book.subtitle.zh} · ${book.status[language] || book.status.zh}</span></span>
-    `;
-    button.addEventListener("click", () => {
-      Object.assign(storyCamera,{x:0,y:0,k:1});
-      selectedStoryBook = book;
-      buildStoryline();
-    });
-    storyEls.list.appendChild(button);
-  });
-
   const book = selectedStoryBook;
   const nodes = book.nodes.map(storyNodeText);
+  solarAtlas(storyEls.list,storyBooks,book,language,next=>{
+    Object.assign(storyCamera,{x:0,y:0,k:1});
+    selectedStoryBook=next;
+    buildStoryline();
+    storyEls.list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    const stage=storyEls.canvas.parentElement;
+    if(stage.getBoundingClientRect().top>innerHeight*.44)
+      overview.scrollBy({top:stage.getBoundingClientRect().top-165,behavior:reduceMotion?'instant':'smooth'});
+  });
+  const route=storyEls.canvas.previousElementSibling;
+  const en=language==='en';
+  route.innerHTML=`<strong>${book.title[language]}</strong><small>${copy.mainLine} · ${nodes.length}</small>
+    <button aria-label="${en?'Previous event':'上一事件'}">←</button>
+    <button aria-label="${en?'Next event':'下一事件'}">→</button>`;
   const branchData = (book.branches || []).map((branch) => ({
     ...branch,
     labelText: branch.label[language] || branch.label.zh,
@@ -1231,8 +1223,8 @@ function buildStoryline() {
   const n = nodes.length;
   const SP = language === "en" ? 170 : 123;
   const X0 = language === "en" ? 125 : 88;
-  const Y = 252;
-  const H = 500;
+  const Y = 175;
+  const H = 350;
   let lastX = X0 + (n - 1) * SP;
   branchData.forEach((branch) => {
     const bx = X0 + branch.from * SP + 52 + (branch.nodes.length - 1) * 96;
@@ -1299,7 +1291,7 @@ function buildStoryline() {
       const phase=p.x/SP*1.13+angle;
       const z=Math.cos(phase)*(p.dir?27:60);
       const k=270/(270-z);
-      const y=Y+p.dir*138+Math.sin(phase)*(p.dir?14:36)*k;
+      const y=Y+p.dir*101+Math.sin(phase)*(p.dir?14:36)*k;
       p.y=y;
       const r=(p.dir?7:10)*k;
       p.group.setAttribute("transform",`translate(${p.x} ${y})`);
@@ -1325,6 +1317,25 @@ function buildStoryline() {
     }
   };
   svg.reproject();
+  const [back,forward]=route.querySelectorAll('button');
+  function syncSteps(){
+    const idx=main.list.findIndex(p=>p.group.classList.contains('is-active'));
+    back.disabled=idx<=0;
+    forward.disabled=idx===nodes.length-1;
+    return idx;
+  }
+  syncSteps();
+  svg.addEventListener('click',syncSteps);
+  svg.addEventListener('keydown',syncSteps);
+  function step(delta){
+    const p=main.list[syncSteps()+delta];
+    if(!p)return;
+    Object.assign(storyCamera,{x:Math.min(0,storyEls.canvas.clientWidth/2-p.x),y:0,k:1});
+    applyStoryTransform();
+    p.group.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  }
+  back.onclick=()=>step(-1);
+  forward.onclick=()=>step(1);
   storyEls.detail.innerHTML = `<p>${copy.storyHint}</p>`;
 }
 
