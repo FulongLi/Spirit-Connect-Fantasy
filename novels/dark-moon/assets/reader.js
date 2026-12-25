@@ -13,6 +13,7 @@
       intro:
         "遍览古代文明，人类像猴子一样几千年没有成长。阿卡西的海洋像雨水一样浇灌在每一位智人的颅顶，没有高一级的文明介入，就算淹死，猴子依然是猴子。",
       support: `如果你喜欢本系列，欢迎在 Apple Books 支持我：<a href="${supportUrl}">Darkside of the Moon</a>`,
+      editionNote: "中文正文已更新为 2026 年新版。新版英文正在翻译。",
       start: "开始阅读",
       catalogKicker: "章节索引",
       catalogTitle: "中文阅读目录",
@@ -38,6 +39,7 @@
       intro:
         "Across the sweep of ancient civilizations, humanity has remained like monkeys, unchanged for thousands of years. The ocean of Akasha pours like rain onto the crown of every Homo sapiens; without the intervention of a higher civilization, even if drowned, a monkey remains a monkey.",
       support: `If you enjoy this series, you can support me on Apple Books: <a href="${supportUrl}">Darkside of the Moon</a>.`,
+      editionNote: "The Chinese text has been updated to the 2026 edition. The English translation of this edition is in progress.",
       start: "Start reading",
       catalogKicker: "Chapter Index",
       catalogTitle: "English Index",

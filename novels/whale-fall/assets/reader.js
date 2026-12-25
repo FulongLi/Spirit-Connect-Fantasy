@@ -13,6 +13,7 @@
       intro:
         "尸山之上，查理在一具陌生身体里醒来。天空裂开，巨鲸从天而降；一场远古战争的尾声，开始反向照亮地球生命的来处。",
       support: `如果你喜欢本系列，欢迎先在 Apple Books 支持已上线的《月球暗面》：<a href="${supportUrl}">Darkside of the Moon</a>`,
+      editionNote: "中文正文已更新为 2026 年新版。新版英文正在翻译。",
       start: "开始阅读",
       catalogKicker: "章节索引",
       catalogTitle: "中文阅读目录",
@@ -37,6 +38,7 @@
       intro:
         "On a mountain of the dead, Charlie wakes inside a stranger's body. The sky splits, a giant whale falls, and the end of an ancient war begins to illuminate the origin of life on Earth.",
       support: `If you enjoy this series, you can support the already published first book on Apple Books: <a href="${supportUrl}">Darkside of the Moon</a>.`,
+      editionNote: "The Chinese text has been updated to the 2026 edition. The English translation of this edition is in progress.",
       start: "Start reading",
       catalogKicker: "Chapter Index",
       catalogTitle: "English Reading Index",
