@@ -44,8 +44,8 @@ BOOKS = {
         ],
         "en_extra": f'<p>An earlier English edition of this book is available on <a href="{APPLE}">Apple Books</a>. It follows the previous version of the story and differs from the text on this site.</p>',
         "copyright_extra": {
-            "zh": "<p>本站中文正文为 2026 年新版阅读稿，与已出版的英文电子版内容不同。</p>",
-            "en": "<p>The Chinese text on this site is the 2026 revised reading draft. It differs from the published English e-book.</p>",
+            "zh": "<p>本站正文为 2026 年新版阅读稿，与已出版的英文电子版内容不同。</p>",
+            "en": "<p>The text on this site is the 2026 revised reading draft. It differs from the published English e-book.</p>",
         },
     },
     "whale-fall": {
