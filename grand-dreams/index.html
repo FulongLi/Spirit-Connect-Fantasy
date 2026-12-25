@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银杏落水之时 · 宏大梦境</title>
+<link rel="stylesheet" href="../library.css?v=5">
+<script defer src="../sky.js"></script>
+<style>
+body.reader{margin:0;font:18px/2 var(--serif);min-height:100vh}
+main{max-width:36em;margin:auto;padding:24px 6% 80px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+a,button{color:var(--gold);font:15px/2 var(--serif);text-decoration:none}
+button{border:1px solid var(--line);background:none;padding:4px 16px;cursor:pointer}
+.lake{aspect-ratio:2.3;margin-bottom:32px}
+small{letter-spacing:.16em;color:var(--gold)}
+body h1{margin:10px 0;text-indent:0;letter-spacing:.08em;font-size:clamp(28px,5vw,42px)}
+h2{margin:2.3em 0 .7em;font-size:1.35em}
+article p:first-child{font-size:15px;color:var(--muted)}
+article{margin-bottom:44px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+@media(max-width:500px){body.reader{font-size:17px}}
+</style>
+<body class="reader" data-theme="night">
+<main>
+<nav><a href="../#grand-dreams">← 宏大梦境</a><button type="button">白天</button></nav>
+<div class="lake" aria-hidden="true"></div>
+<small>GD–001　/　梦境手稿 · 草稿</small>
+<h1>银杏落水之时</h1>
+<article><a href="dreams/GD-001.md">打开原稿 ↗</a></article>
+<a href="../#grand-dreams">← 返回宏大梦境</a>
+</main>
+<script>
+const toggle = document.querySelector('button');
+function theme(day) {
+  document.body.dataset.theme = day ? 'day' : 'night';
+  toggle.textContent = day ? '夜间' : '白天';
+}
+try { theme(localStorage.getItem('spiritConnectTheme') === 'day'); } catch {}
+toggle.onclick = () => {
+  theme(document.body.dataset.theme !== 'day');
+  try { localStorage.setItem('spiritConnectTheme',document.body.dataset.theme); } catch {}
+};
+async function read() {
+  const response = await fetch('dreams/GD-001.md');
+  if (!response.ok) return;
+  const text = await response.text();
+  if (!text.startsWith('# GD-001')) return;
+  const parts = text.trim().split(/\r?\n/).filter(Boolean).slice(1);
+  document.querySelector('article').replaceChildren(...parts.map(part => {
+    if (part === '---') return document.createElement('hr');
+    const el = document.createElement(part.startsWith('## ') ? 'h2' : 'p');
+    el.textContent = part.replace(/^## /,'');
+    const note = part.match(/^- \*\*(.+?)\*\*(.*)$/);
+    if (note) {
+      const label = document.createElement('strong');
+      label.textContent = note[1];
+      el.replaceChildren(label,note[2]);
+    }
+    return el;
+  }));
+}
+read().catch(() => {});
+</script>
+</body></html>

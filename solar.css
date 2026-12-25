@@ -1,0 +1,35 @@
+#final-storyline .storyline-layout{display:block}
+.solar-atlas{position:relative;isolation:isolate;height:clamp(275px,24vw,350px);background:#060f20;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.solar-atlas canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.solar-caption{position:absolute;top:17px;left:20px;font:13px Georgia,var(--caption);color:#d6c6a5;letter-spacing:.19em;white-space:pre}
+#story-book-list .solar-port{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border:0;background:transparent;padding:0;cursor:pointer;color:#fff4dc;font:600 18px/1.5 var(--folio-display);letter-spacing:.07em}
+.solar-port i{position:absolute;inset:6px;border:1px solid #fff4d6a6;border-radius:100%}
+.solar-port span{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 5px #000}
+.solar-port small{display:block;font:400 13px/1.6 var(--caption);letter-spacing:.15em;color:#efd3a1}
+.solar-port.south span{top:calc(100% + 14px);bottom:auto}
+.solar-port i:after{content:'';position:absolute;bottom:100%;left:50%;height:16px;width:1px;background:#ffdda7}
+.solar-port.south i:after{top:100%;bottom:auto}
+.solar-port:is(:focus-visible,:hover,[aria-pressed=true]) i{border-color:#ffdf99;box-shadow:0 0 0 5px #e9bd6938,0 0 25px #ffd48a85}
+.solar-port[aria-pressed=true] span{color:#ffda94}
+.story-route{display:flex;align-items:center;gap:10px;padding:16px 0;font:16px/1.5 var(--caption)}
+.story-route strong{font:700 19px/1.5 var(--folio-display);margin-right:auto}
+.story-route button{color:var(--gold);background:transparent;border:1px solid var(--line);width:40px;height:38px;border-radius:50%;cursor:pointer;font:20px Georgia}
+.story-route button:hover{border-color:currentColor}
+.story-route button:disabled{opacity:.32;cursor:default}
+#storyline-canvas{height:350px}
+@media(max-width:760px){
+ .solar-atlas{height:299px}
+ .solar-caption{font-size:10px;letter-spacing:.08em;left:12px;top:12px}
+ #story-book-list .solar-port{font-size:16px;letter-spacing:.025em}
+ .solar-port.south span{left:calc(50% + 24px)}
+ .story-route{font-size:13px;gap:6px;padding:10px 0}
+ .story-route strong{font-size:16px}
+ .story-route button{flex-shrink:0}
+ body[data-lang=en] .story-route small{display:none}
+ body[data-lang=en] #story-book-list .solar-port{font-size:14px}
+}
+.solar-port.south span{text-shadow:0 1px 3px #050c18,0 0 6px #050c18,0 0 10px #050c18}
+@media(max-width:550px){
+ .solar-port.south span{left:calc(50% + 10px)}
+ .solar-atlas{scroll-margin-top:125px}
+}

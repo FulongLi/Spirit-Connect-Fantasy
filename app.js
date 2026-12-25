@@ -1,10 +1,11 @@
+import { solarAtlas } from "./solar.js?v=1";
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { createSpiritConnectionPodKit } from "./src/scene/SpiritConnectionPod.js";
+import { createSpiritConnectionPodKit } from "./src/scene/SpiritConnectionPod.js?v=7";
 
 const books = [
   {
@@ -28,7 +29,7 @@ const books = [
     glyph: { zh: "鲸", en: "WF" },
     title: { zh: "巨鲸陨落", en: "Whale Fall" },
     tagline: { zh: "法厄同证词", en: "Phaeton Testimony" },
-    status: { zh: "阅读稿已接入", en: "Reading Draft Added" },
+    status: { zh: "可阅读", en: "Reading draft" },
     theme: { zh: "文明遗产 · 鲸歌回声", en: "Civilization Relic · Whale Echo" },
     accent: "#4da3ff",
     cover: { zh: "assets/web/WF_cn.jpg", en: "assets/web/WF_en.jpg" },
@@ -43,7 +44,7 @@ const books = [
     glyph: { zh: "猫", en: "MC" },
     title: { zh: "灵猫", en: "Mystic Cat" },
     tagline: { zh: "安娜的区域", en: "Anna's Region" },
-    status: { zh: "阅读稿已接入", en: "Reading Draft Added" },
+    status: { zh: "可阅读", en: "Reading draft" },
     theme: { zh: "很多层 · 空钟", en: "Many Layers · The Empty Bell" },
     accent: "#e2a72b",
     cover: { zh: "assets/web/MC_cn.jpg", en: "assets/web/MC_en.jpg" },
@@ -145,19 +146,19 @@ const uiText = {
     day: "白天",
     night: "夜间",
     enter: "进入小说档案",
-    introEyebrow: "另一个世界 · 叙事档案馆",
+    introEyebrow: "SPIRIT CONNECT FANTASY",
     introTitle: "灵接幻想",
     introBody:
       "六座灵接舱，六本正在醒来的书。镜头会从中央环形大厅进入每一座舱，展示书卷封面、核心概念与后续阅读入口。",
-    archiveEyebrow: "档案索引",
-    archiveTitle: "灵接幻想书卷序列",
+    archiveEyebrow: "星际图书馆",
+    archiveTitle: "书卷总览",
     archiveLead:
-      "已上线的作品可直接阅读，筹备中的作品可查看简介。",
+      "阅读已上线的小说，或先睹新作预告。",
     sideStoriesTitle: "故事支线",
-    views: { archive: "书卷总览", extras: "番外", storyline: "故事线", graph: "关系图谱" },
-    graphTip: "拖拽视图 · 悬停高亮 · 点击节点查看说明",
-    storyHint: "故事线正在生成……点击任意节点查看事件。",
-    graphHint: "点击节点查看说明；悬停可高亮它的所有连接。",
+    views: { archive: "书卷总览", dreams: "宏大梦境", extras: "番外", storyline: "故事线", graph: "关系图谱" },
+    graphTip: "拖动空白处旋转 · 双指缩放 · 点选节点",
+    storyHint: "左右拖动浏览故事，点选节点阅读事件。",
+    graphHint: "点选节点查看关联，拖动单个节点可调整位置。",
     mainLine: "主线",
     footerCopy: "© 2026 灵接幻想。版权所有。",
     reservedPrefix: "预留舱",
@@ -172,18 +173,18 @@ const uiText = {
     day: "Day",
     night: "Night",
     enter: "Open archive",
-    introEyebrow: "Another World · Narrative Archive",
+    introEyebrow: "THE INTERSTELLAR LIBRARY",
     introTitle: "Spirit Connect Fantasy",
     introBody:
       "Six connection cabins. Six books waking in sequence. The camera moves from the central ring to each cabin, revealing covers, concepts, and reading entry points.",
-    archiveEyebrow: "ARCHIVE INDEX",
-    archiveTitle: "Spirit Connect Fantasy Book Sequence",
+    archiveEyebrow: "INTERSTELLAR LIBRARY",
+    archiveTitle: "The Collection",
     archiveLead:
       "Read published works or browse previews of books in development.",
     sideStoriesTitle: "Side Stories",
-    views: { archive: "Archive", extras: "Spin-offs", storyline: "Story Lines", graph: "Relation Graph" },
-    graphTip: "Drag view · Hover to highlight · Click a node",
-    storyHint: "The line is drawing... click any node to read the event.",
+    views: { archive: "Archive", dreams: "Grand Dreams", extras: "Spin-offs", storyline: "Story Lines", graph: "Relation Graph" },
+    graphTip: "Drag to rotate · Pinch to zoom · Select a node",
+    storyHint: "Drag to follow the story. Select an event to read more.",
     graphHint: "Click a node to read about it; hover to light up its connections.",
     mainLine: "Main line",
     footerCopy: "© 2026 Spirit Connect Fantasy. All rights reserved.",
@@ -194,7 +195,7 @@ const uiText = {
 
 const storyBooks = [
   {
-    id: "moon",
+    id: "moon", location: {body:"moon", name:{zh:"月球",en:"Moon"}},
     bookId: "dark-moon",
     glyph: "月",
     accent: "#00e5ff",
@@ -228,13 +229,13 @@ const storyBooks = [
     ],
   },
   {
-    id: "whale",
+    id: "whale", location: {body:"belt", name:{zh:"法厄同带",en:"Phaeton Belt"},below:true},
     bookId: "whale-fall",
     glyph: "鲸",
     accent: "#7c4dff",
     title: { zh: "巨鲸陨落", en: "Whale Fall" },
     tagline: { zh: "法厄同证词", en: "Phaeton Testimony" },
-    status: { zh: "阅读稿已接入", en: "Reading Draft Added" },
+    status: { zh: "可阅读", en: "Reading draft" },
     nodes: [
       { zh: ["倒计时", "灵接舱的倒计时走到三，有人贴着耳朵喊“二”。查理在一具陌生的身体里跑了起来。"], en: ["Countdown", "The cabin countdown reaches three, and someone shouts “two” in his ear. Charlie is running, inside a body that is not his."] },
       { zh: ["路线员", "这具身体叫洛安，替人送路条。他怕死，跑得很认真。"], en: ["The Route Runner", "The body belongs to Lo'an, who carries route slips on foot. He is afraid of dying and very serious about running."] },
@@ -264,13 +265,13 @@ const storyBooks = [
     ],
   },
   {
-    id: "cat",
+    id: "cat", location: {body:"mercury", name:{zh:"水星",en:"Mercury"},below:true},
     bookId: "mystic-cat",
     glyph: "猫",
     accent: "#e2a72b",
     title: { zh: "灵猫", en: "Mystic Cat" },
     tagline: { zh: "安娜的区域", en: "Anna's Region" },
-    status: { zh: "阅读稿已接入", en: "Reading Draft Added" },
+    status: { zh: "可阅读", en: "Reading draft" },
     nodes: [
       { zh: ["插班", "高坡上有一座城堡，方圆百里没有第二座房子。讲课的人什么也没有问，指了一个空位子。"], en: ["The New Student", "A castle on a rise, with no other building for a hundred miles. The teacher asks nothing and points to an empty seat."] },
       { zh: ["窗台上的猫", "全讲堂只有安娜看得见它。同桌看了半天，问：哪儿？"], en: ["The Cat on the Sill", "Anna is the only one in the hall who can see it. Her deskmate looks for a long time and asks: where?"] },
@@ -434,7 +435,7 @@ let frameTimeAvg = 16.7;
 let frameSamples = 0;
 let lastQualityCheck = 0;
 const domCache = new Map();
-const VIEW_HASHES = { archive: "#archive-grid", extras: "#extras", storyline: "#storylines", graph: "#relations" };
+const VIEW_HASHES = { archive: "#archive-grid", dreams: "#grand-dreams", extras: "#extras", storyline: "#storylines", graph: "#relations" };
 
 const SECTIONS = 12;
 const textureLoader = new THREE.TextureLoader();
@@ -491,14 +492,10 @@ let selectedGraphNode = null;
 let hoveredGraphNode = null;
 let graphInitialized = false;
 let graphHiddenTypes = {};
-let graphCamera = { x: 0, y: 0, k: 1 };
-let graphAlpha = 1;
+const initialOrbit = new THREE.Euler(.241,1.015,.323);
+const graphCamera = { q: new THREE.Quaternion().setFromEuler(initialOrbit), k: 1 };
 let graphLinksResolved = [];
 let graphNeighbors = {};
-let graphDraggingNode = null;
-let graphPanning = false;
-let graphLastPointer = null;
-let graphPointerMoved = false;
 let storyDragging = false;
 let storyPointerStart = null;
 let storyPointerMoved = false;
@@ -1053,6 +1050,12 @@ function wireControls() {
   els.finalViewButtons.forEach((btn) => {
     btn.addEventListener("click", () => showFinalView(btn.dataset.finalView, { updateHash: true }));
   });
+  document.querySelectorAll(".enter, .nav a[href='#grand-dreams']").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      jumpToFinal(viewFromHash(link.hash));
+    });
+  });
   window.addEventListener("hashchange", applyLocationView);
   els.navOverview.addEventListener("click", (ev) => {
     ev.preventDefault();
@@ -1079,7 +1082,8 @@ function applyLanguage(next) {
   if (els.introBody) els.introBody.textContent = copy.introBody;
   els.archiveEyebrow.textContent = copy.archiveEyebrow;
   els.archiveTitle.textContent = copy.archiveTitle;
-  els.archiveLead.textContent = copy.archiveLead;
+  document.querySelectorAll("[data-zh]").forEach(el => el.textContent = el.dataset[language]);
+  updateArchiveHeading(document.querySelector("[data-final-view].is-active").dataset.finalView);
   els.sideStoriesTitle.textContent = copy.sideStoriesTitle;
   els.graphTip.textContent = copy.graphTip;
   els.footerCopy.textContent = copy.footerCopy;
@@ -1148,7 +1152,7 @@ function archiveBookItem(book) {
   return {
     title: book.title[language] || book.title.zh,
     status: (book.archiveStatus || book.status)[language],
-    description: book.description[language],
+    description: (book.tagline || book.description)[language],
     cover: getCover(book),
     link: bookLinkFor(book.link),
   };
@@ -1171,6 +1175,7 @@ function renderArchiveCards(list, items) {
 }
 
 function viewFromHash(hash) {
+  if (hash === VIEW_HASHES.dreams) return "dreams";
   if (hash === VIEW_HASHES.extras) return "extras";
   if (hash === "#storylines" || hash === "#storyline") return "storyline";
   if (hash === "#relations" || hash === "#graph") return "graph";
@@ -1189,7 +1194,16 @@ function applyLocationView() {
   if (view) jumpToFinal(view);
 }
 
+function updateArchiveHeading(view) {
+  const copy = uiText[language];
+  els.archiveTitle.textContent = view === "archive" ? copy.archiveTitle : copy.views[view];
+  els.archiveLead.textContent = view === "archive" ? copy.archiveLead : "";
+  els.archiveLead.hidden = view !== "archive";
+}
+
 function showFinalView(view, { updateHash = false } = {}) {
+  updateArchiveHeading(view);
+  overview.scrollTop = 0;
   els.finalViewButtons.forEach((btn) => {
     const active = btn.dataset.finalView === view;
     btn.classList.toggle("is-active", active);
@@ -1218,50 +1232,42 @@ function storyNodeText(node) {
   return { t: pair[0], d: pair[1] };
 }
 
-function getStoryCover(book) {
-  const source = books.find((item) => item.id === book.bookId);
-  return source ? getCover(source) : "";
-}
 
 function buildStoryline() {
   if (!storyEls.list || !storyEls.canvas) return;
   const copy = uiText[language];
-  storyEls.list.innerHTML = "";
-  storyBooks.forEach((book) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `story-book ${book === selectedStoryBook ? "is-active" : ""}`;
-    button.style.color = book.accent;
-    const storyCover = getStoryCover(book);
-    button.innerHTML = `
-      <span class="story-book-cover" style="background-image:url('${storyCover}')"></span>
-      <span><strong>${book.title[language] || book.title.zh}</strong><span>${book.subtitle[language] || book.subtitle.zh} · ${book.status[language] || book.status.zh}</span></span>
-    `;
-    button.addEventListener("click", () => {
-      selectedStoryBook = book;
-      buildStoryline();
-    });
-    storyEls.list.appendChild(button);
-  });
-
   const book = selectedStoryBook;
   const nodes = book.nodes.map(storyNodeText);
+  solarAtlas(storyEls.list,storyBooks,book,language,next=>{
+    Object.assign(storyCamera,{x:0,y:0,k:1});
+    selectedStoryBook=next;
+    buildStoryline();
+    storyEls.list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    const stage=storyEls.canvas.parentElement;
+    if(stage.getBoundingClientRect().top>innerHeight*.44)
+      overview.scrollBy({top:stage.getBoundingClientRect().top-165,behavior:reduceMotion?'instant':'smooth'});
+  });
+  const route=storyEls.canvas.previousElementSibling;
+  const en=language==='en';
+  route.innerHTML=`<strong>${book.title[language]}</strong><small>${copy.mainLine} · ${nodes.length}</small>
+    <button aria-label="${en?'Previous event':'上一事件'}">←</button>
+    <button aria-label="${en?'Next event':'下一事件'}">→</button>`;
   const branchData = (book.branches || []).map((branch) => ({
     ...branch,
     labelText: branch.label[language] || branch.label.zh,
     nodes: branch.nodes.map(storyNodeText),
   }));
   const n = nodes.length;
-  const SP = 112;
-  const X0 = 80;
-  const Y = 252;
-  const H = 500;
+  const SP = language === "en" ? 170 : 123;
+  const X0 = language === "en" ? 125 : 88;
+  const Y = 175;
+  const H = 350;
   let lastX = X0 + (n - 1) * SP;
   branchData.forEach((branch) => {
     const bx = X0 + branch.from * SP + 52 + (branch.nodes.length - 1) * 96;
     if (bx > lastX) lastX = bx;
   });
-  const W = lastX + 140;
+  const W = lastX + 420;
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -1283,64 +1289,90 @@ function buildStoryline() {
     return el;
   };
 
-  add("path", {
-    d: `M ${X0} ${Y} L ${X0 + (n - 1) * SP} ${Y}`,
-    stroke: book.accent,
-    "stroke-width": 2.8,
-    fill: "none",
-    filter: "url(#storyGlow)",
-    "stroke-linecap": "round",
-  });
-
-  nodes.forEach((node, i) => {
-    const x = X0 + i * SP;
-    const group = add("g", { class: "story-node", tabindex: "0" });
-    const above = i % 2 === 0;
-    add("circle", { cx: x, cy: Y, r: 18, fill: "transparent" }, group);
-    add("circle", { cx: x, cy: Y, r: 6, fill: "#0f1b2d", stroke: book.accent, "stroke-width": 2, class: "story-dot", filter: "url(#storyGlow)" }, group);
-    const text = add("text", { x, y: above ? Y - 22 : Y + 36, "text-anchor": "middle", class: "story-label" }, group);
-    text.textContent = node.t;
-    group.addEventListener("click", (ev) => {
-      if (storySuppressClick) {
-        ev.preventDefault();
-        return;
-      }
-      showStoryDetail(book, node, copy.mainLine, group, svg);
-    });
-  });
-
-  branchData.forEach((branch) => {
-    const sx = X0 + branch.from * SP;
-    const dir = branch.dir === "up" ? -1 : 1;
-    const by = Y + dir * 86;
-    const endX = sx + 52 + (branch.nodes.length - 1) * 96;
-    add("path", {
-      d: `M ${sx} ${Y} L ${sx + 52} ${by} L ${endX} ${by}`,
-      stroke: book.accent,
-      "stroke-width": 1.7,
-      fill: "none",
-      opacity: 0.76,
-      "stroke-linecap": "round",
-    });
-    const label = add("text", { x: endX + 14, y: by + 4, fill: book.accent, class: "story-branch-label" });
-    label.textContent = branch.labelText;
-    branch.nodes.forEach((node, j) => {
-      const x = sx + 52 + j * 96;
-      const group = add("g", { class: "story-node", tabindex: "0" });
-      add("circle", { cx: x, cy: by, r: 14, fill: "transparent" }, group);
-      add("circle", { cx: x, cy: by, r: 4.7, fill: "#0f1b2d", stroke: book.accent, "stroke-width": 1.6, class: "story-dot" }, group);
-      const text = add("text", { x, y: dir < 0 ? by - 14 : by + 24, "text-anchor": "middle", class: "story-label story-label-small" }, group);
-      text.textContent = node.t;
-      group.addEventListener("click", (ev) => {
-        if (storySuppressClick) {
-          ev.preventDefault();
-          return;
-        }
-        showStoryDetail(book, node, branch.labelText, group, svg);
+  // A shallow spiral around the time axis. Depth changes with the viewpoint,
+  // but horizontal order never reverses, including on the two side tracks.
+  const pearl=add("radialGradient",{id:"storyPearl",cx:".3",cy:".25",r:".8"},defs);
+  for(const [offset,color] of [[0,"#fffbe6"],[.42,book.accent],[1,"#11233b"]])
+    add("stop",{offset,"stop-color":color},pearl);
+  const paths=add("g",{}),points=[];
+  function track(events,dir,from,context) {
+    const path=add("path",{fill:"none",stroke:dir?"#dec492":book.accent,
+      "stroke-width":dir?1.5:2,"stroke-opacity":.8},paths);
+    const label=dir?add("text",{class:"story-branch-label"}):null;
+    if(label)label.textContent=context;
+    const list=events.map((node,i)=>{
+      const x=X0+(from+i+(dir ? .6 : 0))*SP;
+      const group=add("g",{class:"story-node",tabindex:0,role:"button","aria-label":node.t});
+      add("circle",{r:22,fill:"transparent"},group);
+      const ring=add("ellipse",{rx:19,ry:7,stroke:dir?"#e0c58f":book.accent,"stroke-opacity":.68,
+        fill:"none",transform:"rotate(-23)"},group);
+      const dot=add("circle",{fill:"url(#storyPearl)",class:"story-dot"},group);
+      const text=add("text",{"text-anchor":"middle",class:"story-label"},group);
+      text.textContent=node.t;
+      const choose=()=>showStoryDetail(book,node,context,group,svg);
+      group.addEventListener("click",()=>{if(!storySuppressClick)choose();});
+      group.addEventListener("keydown",e=>{
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}
       });
+      const point={x,dir,i,group,dot,ring,text};
+      points.push(point);
+      return point;
     });
-  });
-
+    return {path,label,list,from,dir};
+  }
+  const main=track(nodes,0,0,copy.mainLine);
+  const tracks=[main,...branchData.map(b=>track(b.nodes,b.dir==="up"?-1:1,b.from,b.labelText))];
+  svg.reproject=()=>{
+    const angle=storyCamera.x*.0025+storyCamera.y*.006;
+    for(const p of points){
+      const phase=p.x/SP*1.13+angle;
+      const z=Math.cos(phase)*(p.dir?27:60);
+      const k=270/(270-z);
+      const y=Y+p.dir*101+Math.sin(phase)*(p.dir?14:36)*k;
+      p.y=y;
+      const r=(p.dir?7:10)*k;
+      p.group.setAttribute("transform",`translate(${p.x} ${y})`);
+      p.dot.setAttribute("r",r);
+      p.ring.setAttribute("rx",r*1.9);
+      p.ring.setAttribute("ry",r*.73);
+      p.text.setAttribute("y",(p.dir||(p.i%2?1:-1))*(r+24));
+      p.text.setAttribute("opacity",Math.min(1,.56+.36*k));
+    }
+    for(const t of tracks){
+      const seq=t.dir?[main.list[t.from],...t.list]:t.list;
+      let d=`M${seq[0].x},${seq[0].y}`;
+      for(let i=1;i<seq.length;i++){
+        const a=seq[i-1],b=seq[i],mid=(a.x+b.x)/2;
+        d+=` C${mid} ${a.y} ${mid} ${b.y} ${b.x} ${b.y}`;
+      }
+      t.path.setAttribute("d",d);
+      if(t.label){
+        const end=seq[seq.length-1];
+        t.label.setAttribute("x",end.x+27);
+        t.label.setAttribute("y",end.y+5);
+      }
+    }
+  };
+  svg.reproject();
+  const [back,forward]=route.querySelectorAll('button');
+  function syncSteps(){
+    const idx=main.list.findIndex(p=>p.group.classList.contains('is-active'));
+    back.disabled=idx<=0;
+    forward.disabled=idx===nodes.length-1;
+    return idx;
+  }
+  syncSteps();
+  svg.addEventListener('click',syncSteps);
+  svg.addEventListener('keydown',syncSteps);
+  function step(delta){
+    const p=main.list[syncSteps()+delta];
+    if(!p)return;
+    Object.assign(storyCamera,{x:Math.min(0,storyEls.canvas.clientWidth/2-p.x),y:0,k:1});
+    applyStoryTransform();
+    p.group.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  }
+  back.onclick=()=>step(-1);
+  forward.onclick=()=>step(1);
   storyEls.detail.innerHTML = `<p>${copy.storyHint}</p>`;
 }
 
@@ -1417,7 +1449,13 @@ function onStoryWheel(ev) {
 function applyStoryTransform() {
   const svg = storyEls.canvas?.querySelector(".story-svg");
   if (!svg) return;
+  svg.reproject?.();
   svg.style.transform = `translate(${storyCamera.x}px, ${storyCamera.y}px) scale(${storyCamera.k})`;
+}
+
+function revealDetail(el) {
+  const overflow=el.getBoundingClientRect().bottom-window.innerHeight+58;
+  if(overflow>0)overview.scrollBy({top:overflow,behavior:reduceMotion?"instant":"smooth"});
 }
 
 function showStoryDetail(book, node, context, group, svg) {
@@ -1428,68 +1466,116 @@ function showStoryDetail(book, node, context, group, svg) {
     <h3>${node.t}</h3>
     <p>${node.d}</p>
   `;
+  revealDetail(storyEls.detail);
 }
 
 function setupGraph() {
-  if (!storyEls.graph || graphInitialized) {
-    refreshGraphChips();
-    return;
-  }
+  if (graphInitialized) return refreshGraphChips();
   graphInitialized = true;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  graphNodes.forEach((node, i) => {
-    const r = 60 + Math.sqrt(i) * 14;
-    const a = i * golden;
-    node.x = Math.cos(a) * r;
-    node.y = Math.sin(a) * r;
-    node.vx = 0;
-    node.vy = 0;
-    node.fixed = false;
-    node.r = node.type === "book" ? 15 : node.type === "character" ? 9.5 : 7.5;
+  const canvas = storyEls.graph;
+  const byId = new Map(graphNodes.map(n => [n.id,n]));
+  graphNeighbors = Object.fromEntries(graphNodes.map(n => [n.id,{}]));
+  graphLinksResolved = graphLinks.map(([u,v]) => ({a:byId.get(u),b:byId.get(v)})).filter(l => l.a && l.b);
+  for (const {a,b} of graphLinksResolved) {
+    graphNeighbors[a.id][b.id] = graphNeighbors[b.id][a.id] = true;
+  }
+  // An even distribution on the sphere, with the volumes in the inner orbit.
+  const satellites = graphNodes.filter(n => n.type !== "book");
+  satellites.forEach((n,i) => {
+    const y = 1 - (2*i+1)/satellites.length;
+    const r = Math.sqrt(1-y*y), a = i*Math.PI*(3-Math.sqrt(5));
+    n.pos = new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a)).multiplyScalar(.84+.14*Math.cos(i*3));
   });
-  const byId = Object.fromEntries(graphNodes.map((node) => [node.id, node]));
-  graphLinksResolved = graphLinks.map(([a, b]) => ({ a: byId[a], b: byId[b] })).filter((link) => link.a && link.b);
-  graphNeighbors = Object.fromEntries(graphNodes.map((node) => [node.id, {}]));
-  graphLinksResolved.forEach((link) => {
-    graphNeighbors[link.a.id][link.b.id] = true;
-    graphNeighbors[link.b.id][link.a.id] = true;
+  const volumes = graphNodes.filter(n=>n.type==="book");
+  volumes.forEach((n,i)=>{
+    const a = i*2*Math.PI/volumes.length - .55;
+    n.pos = new THREE.Vector3(.5*Math.cos(a), .49*Math.sin(a), .25*Math.cos(2*a));
   });
-  graphNodes.forEach((node) => {
-    node.r += Math.min(4, Object.keys(graphNeighbors[node.id]).length * 0.35);
+  graphNodes.forEach(n=>n.home=n.pos.clone());
+  const pointers = new Map();
+  let moved=false, held=null, origin;
+  const distance = () => {
+    const [a,b] = [...pointers.values()];
+    return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+  };
+  const zoom = k => { graphCamera.k=clamp(k,.65,3.5); drawRelationGraph(); };
+  const point = e => {
+    const rect=canvas.getBoundingClientRect();
+    return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+  };
+  function pick(p) {
+    return graphNodes.filter(n=>n.view && visibleGraphNode(n))
+      .sort((a,b)=>b.view.z-a.view.z)
+      .find(({view:v})=>Math.hypot(p.x-v.x,p.y-v.y)<Math.max(12,v.r+4)
+        || (v.label && Math.abs(p.x-v.label.x)<v.label.w/2 && Math.abs(p.y-v.label.y)<10));
+  }
+  canvas.addEventListener("pointerdown",e=>{
+    if(e.button!==0)return;
+    const p=point(e);
+    pointers.set(e.pointerId,p);
+    canvas.setPointerCapture(e.pointerId);
+    origin=p;
+    moved=pointers.size>1;
+    held=moved?null:pick(p);
+    hoveredGraphNode=null;
+    canvas.style.cursor="grabbing";
   });
-  graphAlpha = 1;
-  for (let i = 0; i < 220; i++) stepGraphPhysics();
-  graphAlpha = 0.4;
-  storyEls.graph.addEventListener("pointerdown", onGraphPointerDown);
-  storyEls.graph.addEventListener("pointermove", onGraphPointerMove);
-  storyEls.graph.addEventListener("pointercancel", onGraphPointerUp);
-  storyEls.graph.addEventListener("mouseleave", () => {
-    if (graphDraggingNode || graphPanning) return;
-    hoveredGraphNode = null;
-    drawRelationGraph();
-  });
-  window.addEventListener("pointerup", onGraphPointerUp);
-  storyEls.graph.addEventListener("click", onGraphClick);
-  storyEls.graph.addEventListener("wheel", (ev) => {
-    if (overview.classList.contains("is-visible") && overview.scrollTop <= 1 && ev.deltaY < 0) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      const factor = ev.deltaMode === 1 ? 33 : ev.deltaMode === 2 ? window.innerHeight : 1;
-      scrollStage.scrollTop += ev.deltaY * factor;
-      onScroll();
-      return;
+  canvas.addEventListener("pointermove",e=>{
+    const p=point(e),prev=pointers.get(e.pointerId);
+    if(!prev) {
+      hoveredGraphNode=pick(p);
+      canvas.style.cursor=hoveredGraphNode?"pointer":"grab";
+      return drawRelationGraph();
     }
-    ev.preventDefault();
-    ev.stopPropagation();
-    const rect = storyEls.graph.getBoundingClientRect();
-    const before = graphScreenToWorld(ev.clientX - rect.left, ev.clientY - rect.top, rect);
-    graphCamera.k = clamp(graphCamera.k * (ev.deltaY < 0 ? 1.12 : 0.9), 0.55, 2.8);
-    const after = graphScreenToWorld(ev.clientX - rect.left, ev.clientY - rect.top, rect);
-    graphCamera.x += before.x - after.x;
-    graphCamera.y += before.y - after.y;
+    if(!moved && Math.hypot(p.x-origin.x,p.y-origin.y)<4)return;
+    moved=true;
+    const before=pointers.size===2?distance():0;
+    pointers.set(e.pointerId,p);
+    if(before)return zoom(graphCamera.k*distance()/before);
+    const dx=p.x-prev.x,dy=p.y-prev.y;
+    if(held) {
+      const v=held.view;
+      held.pos.add(new THREE.Vector3(dx/v.sx,dy/v.sy,0).applyQuaternion(graphCamera.q.clone().invert())).clampLength(0,1.1);
+    } else rotateMap(dx*.007,dy*.007);
     drawRelationGraph();
-  }, { passive: false });
+  });
+  function finish(e) {
+    if(!pointers.delete(e.pointerId))return;
+    if(!moved && e.type==="pointerup"){
+      if(held){
+        selectGraphNode(held);
+        revealDetail(storyEls.graphDetail);
+      }
+      else {selectedGraphNode=null;drawRelationGraph();}
+    }
+    held=null;
+    canvas.style.cursor="grab";
+  }
+  ["pointerup","pointercancel","lostpointercapture"].forEach(type=>canvas.addEventListener(type,finish));
+  canvas.addEventListener("pointerleave",()=>{hoveredGraphNode=null;drawRelationGraph();});
+  canvas.addEventListener("wheel",e=>{
+    e.preventDefault();e.stopPropagation();
+    zoom(graphCamera.k*Math.exp(-clamp(e.deltaY,-150,150)*.002));
+  },{passive:false});
+  canvas.addEventListener("keydown",e=>{
+    const moves={ArrowLeft:[-.16,0],ArrowRight:[.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]};
+    if(!moves[e.key])return;
+    e.preventDefault();rotateMap(...moves[e.key]);drawRelationGraph();
+  });
+  document.querySelector("#graph-reset").onclick=()=>{
+    graphCamera.q.setFromEuler(initialOrbit);graphCamera.k=1;
+    graphNodes.forEach(n=>n.pos.copy(n.home));
+    selectedGraphNode=hoveredGraphNode=null;
+    drawRelationGraph();
+  };
+  document.querySelector("#graph-minus").onclick=()=>zoom(graphCamera.k/1.24);
+  document.querySelector("#graph-plus").onclick=()=>zoom(graphCamera.k*1.24);
   refreshGraphChips();
+  document.fonts.ready.then(drawRelationGraph);
+}
+
+function rotateMap(x,y) {
+  graphCamera.q.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-y,x,0))).normalize();
 }
 
 function refreshGraphChips() {
@@ -1498,11 +1584,13 @@ function refreshGraphChips() {
   Object.entries(graphTypes).forEach(([type, meta]) => {
     const button = document.createElement("button");
     button.type = "button";
+    button.setAttribute("aria-pressed",String(!graphHiddenTypes[type]));
     button.className = `graph-chip ${graphHiddenTypes[type] ? "" : "is-active"}`;
     button.innerHTML = `<span class="graph-chip-dot" style="background:${meta.color}"></span>${meta[language]}`;
     button.addEventListener("click", () => {
       graphHiddenTypes[type] = !graphHiddenTypes[type];
-      reheatGraph();
+      if (selectedGraphNode?.type===type) selectedGraphNode=null;
+      hoveredGraphNode=null;
       refreshGraphChips();
       drawRelationGraph();
     });
@@ -1518,190 +1606,6 @@ function graphDegree(node) {
   return Object.keys(graphNeighbors[node.id] || {}).length;
 }
 
-function reheatGraph() {
-  graphAlpha = Math.max(graphAlpha, 0.6);
-}
-
-function stepGraphPhysics() {
-  for (let i = 0; i < graphNodes.length; i++) {
-    const a = graphNodes[i];
-    if (!visibleGraphNode(a)) continue;
-    for (let j = i + 1; j < graphNodes.length; j++) {
-      const b = graphNodes[j];
-      if (!visibleGraphNode(b)) continue;
-      let dx = a.x - b.x;
-      let dy = a.y - b.y;
-      const d2 = dx * dx + dy * dy + 0.01;
-      if (d2 > 90000) continue;
-      const d = Math.sqrt(d2);
-      const f = 1300 / d2;
-      dx /= d;
-      dy /= d;
-      a.vx += dx * f;
-      a.vy += dy * f;
-      b.vx -= dx * f;
-      b.vy -= dy * f;
-    }
-  }
-
-  graphLinksResolved.forEach((link) => {
-    if (!visibleGraphNode(link.a) || !visibleGraphNode(link.b)) return;
-    let dx = link.b.x - link.a.x;
-    let dy = link.b.y - link.a.y;
-    const d = Math.sqrt(dx * dx + dy * dy) + 0.01;
-    const target = 95 + (link.a.r + link.b.r) * 1.6;
-    const f = (d - target) * 0.012;
-    dx /= d;
-    dy /= d;
-    const spring = dx * f * d * 0.02 + dx * f;
-    const springY = dy * f * d * 0.02 + dy * f;
-    link.a.vx += spring;
-    link.a.vy += springY;
-    link.b.vx -= spring;
-    link.b.vy -= springY;
-  });
-
-  graphNodes.forEach((node) => {
-    if (!visibleGraphNode(node)) return;
-    node.vx -= node.x * 0.004;
-    node.vy -= node.y * 0.004;
-    if (!node.fixed) {
-      node.vx *= 0.86;
-      node.vy *= 0.86;
-      node.x += node.vx * graphAlpha;
-      node.y += node.vy * graphAlpha;
-    } else {
-      node.vx = 0;
-      node.vy = 0;
-    }
-  });
-  graphAlpha = Math.max(0.06, graphAlpha * 0.985);
-}
-
-function graphToScreen(node, rect) {
-  return {
-    x: rect.width / 2 + (node.x - graphCamera.x) * graphCamera.k,
-    y: rect.height / 2 + (node.y - graphCamera.y) * graphCamera.k,
-  };
-}
-
-function graphScreenToWorld(x, y, rect) {
-  return {
-    x: (x - rect.width / 2) / graphCamera.k + graphCamera.x,
-    y: (y - rect.height / 2) / graphCamera.k + graphCamera.y,
-  };
-}
-
-function pickGraphNode(ev) {
-  const rect = storyEls.graph.getBoundingClientRect();
-  const world = graphScreenToWorld(ev.clientX - rect.left, ev.clientY - rect.top, rect);
-  let best = null;
-  let bestD = Infinity;
-  graphNodes.forEach((node) => {
-    if (!visibleGraphNode(node)) return;
-    const dx = node.x - world.x;
-    const dy = node.y - world.y;
-    const d = dx * dx + dy * dy;
-    const hit = node.r + 6;
-    if (d < hit * hit && d < bestD) {
-      best = node;
-      bestD = d;
-    }
-  });
-  return best;
-}
-
-function onGraphPointerDown(ev) {
-  if (ev.button !== undefined && ev.button !== 0) return;
-  ev.preventDefault();
-  ev.stopPropagation();
-  graphPointerMoved = false;
-  graphLastPointer = { x: ev.clientX, y: ev.clientY };
-  const picked = pickGraphNode(ev);
-  if (picked) {
-    graphDraggingNode = picked;
-    picked.fixed = true;
-    hoveredGraphNode = picked;
-  } else {
-    graphPanning = true;
-    hoveredGraphNode = null;
-  }
-  storyEls.graph.setPointerCapture?.(ev.pointerId);
-  storyEls.graph.style.cursor = "grabbing";
-  drawRelationGraph();
-}
-
-function onGraphPointerMove(ev) {
-  const rect = storyEls.graph.getBoundingClientRect();
-  if (graphLastPointer) {
-    const dx = ev.clientX - graphLastPointer.x;
-    const dy = ev.clientY - graphLastPointer.y;
-    if (Math.hypot(dx, dy) > 3) graphPointerMoved = true;
-
-    if (graphDraggingNode) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      const p = graphScreenToWorld(ev.clientX - rect.left, ev.clientY - rect.top, rect);
-      graphDraggingNode.x = p.x;
-      graphDraggingNode.y = p.y;
-      reheatGraph();
-      graphLastPointer = { x: ev.clientX, y: ev.clientY };
-      drawRelationGraph();
-      return;
-    }
-
-    if (graphPanning) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      graphCamera.x -= dx / graphCamera.k;
-      graphCamera.y -= dy / graphCamera.k;
-      graphLastPointer = { x: ev.clientX, y: ev.clientY };
-      drawRelationGraph();
-      return;
-    }
-  }
-
-  hoveredGraphNode = pickGraphNode(ev);
-  storyEls.graph.style.cursor = hoveredGraphNode ? "grab" : "grab";
-  drawRelationGraph();
-}
-
-function onGraphPointerUp(ev) {
-  if (!graphDraggingNode && !graphPanning) return;
-  if (graphDraggingNode) {
-    if (!graphPointerMoved) selectGraphNode(graphDraggingNode);
-    graphDraggingNode.fixed = false;
-    reheatGraph();
-  }
-  graphDraggingNode = null;
-  graphPanning = false;
-  graphLastPointer = null;
-  storyEls.graph.releasePointerCapture?.(ev.pointerId);
-  storyEls.graph.style.cursor = hoveredGraphNode ? "grab" : "grab";
-  drawRelationGraph();
-}
-
-function onGraphClick(ev) {
-  if (graphPointerMoved) {
-    graphPointerMoved = false;
-    return;
-  }
-  const picked = pickGraphNode(ev);
-  if (!picked) return;
-  selectGraphNode(picked);
-  return;
-  selectedGraphNode = pickGraphNode(ev);
-  if (!selectedGraphNode) return;
-  const meta = graphTypes[selectedGraphNode.type];
-  const count = graphLinks.filter(([a, b]) => a === selectedGraphNode.id || b === selectedGraphNode.id).length;
-  storyEls.graphDetail.innerHTML = `
-    <span class="story-detail-meta" style="color:${meta.color}">${meta[language]} · ${count}</span>
-    <h3>${selectedGraphNode.label[language]}</h3>
-    <p>${selectedGraphNode.d[language]}</p>
-  `;
-  drawRelationGraph();
-}
-
 function selectGraphNode(node) {
   selectedGraphNode = node;
   const meta = graphTypes[node.type];
@@ -1715,69 +1619,87 @@ function selectGraphNode(node) {
 }
 
 function drawRelationGraph() {
-  if (!storyEls.graph) return;
-  const canvas = storyEls.graph;
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
-    canvas.width = Math.floor(rect.width * dpr);
-    canvas.height = Math.floor(rect.height * dpr);
+  const canvas=storyEls.graph;
+  if(!graphInitialized || !graphView.classList.contains("is-active"))return;
+  const {width:w,height:h}=canvas.getBoundingClientRect();
+  if(!w || !h)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   }
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, rect.width, rect.height);
-  const focus = hoveredGraphNode || selectedGraphNode;
-  const linked = new Set();
-  if (focus) {
-    linked.add(focus.id);
-    Object.keys(graphNeighbors[focus.id] || {}).forEach((id) => linked.add(id));
-  }
-
-  graphLinksResolved.forEach(({ a, b }) => {
-    if (!a || !b || !visibleGraphNode(a) || !visibleGraphNode(b)) return;
-    const pa = graphToScreen(a, rect);
-    const pb = graphToScreen(b, rect);
-    const hot = focus && (a.id === focus.id || b.id === focus.id);
-    ctx.strokeStyle = hot ? "rgba(94,249,255,.9)" : focus ? "rgba(160,180,210,.08)" : "rgba(160,180,210,.24)";
-    ctx.lineWidth = hot ? 1.7 : 1;
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const focus=hoveredGraphNode||selectedGraphNode;
+  const highlighted=n=>!focus||focus===n||graphNeighbors[focus.id][n.id];
+  const project=pos=>{
+    const p=pos.clone().applyQuaternion(graphCamera.q);
+    const k=graphCamera.k*3.7/(3.7-p.z);
+    const sx=(w*.5-27)*k,sy=(h*.5-45)*k;
+    return {x:w/2+p.x*sx,y:h/2+p.y*sy,z:p.z,k,sx,sy};
+  };
+  // Great circles share the same orientation and perspective as the nodes.
+  for(let i=0;i<3;i++){
     ctx.beginPath();
-    ctx.moveTo(pa.x, pa.y);
-    ctx.lineTo(pb.x, pb.y);
-    ctx.stroke();
-  });
-
-  graphNodes.forEach((node) => {
-    if (!visibleGraphNode(node)) return;
-    const p = graphToScreen(node, rect);
-    const meta = graphTypes[node.type];
-    const hot = !focus || linked.has(node.id);
-    const r = node.r * graphCamera.k;
-    ctx.globalAlpha = hot ? 1 : 0.14;
-    ctx.shadowColor = meta.color;
-    ctx.shadowBlur = node === focus || node === selectedGraphNode ? 22 : 10;
-    ctx.fillStyle = meta.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    if (node === selectedGraphNode) {
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r + 4, 0, Math.PI * 2);
-      ctx.stroke();
+    for(let j=0;j<=96;j++){
+      const a=j*Math.PI/48, v=[Math.cos(a),Math.sin(a)];
+      v.splice(i,0,0);
+      const p=project(new THREE.Vector3(...v));
+      ctx.lineTo(p.x,p.y);
     }
-    ctx.globalAlpha = hot ? 0.9 : 0.12;
-    ctx.fillStyle = mode === "night" ? "#dbe7f6" : "#eef7ff";
-    ctx.font = `${node.type === "book" ? 13 : 11}px "Microsoft YaHei", sans-serif`;
-    ctx.textAlign = "center";
-    ctx.fillText(node.label[language], p.x, p.y + r + 14);
-    ctx.globalAlpha = 1;
-  });
-
-  if (!selectedGraphNode) {
-    storyEls.graphDetail.innerHTML = `<p>${uiText[language].graphHint}</p>`;
+    ctx.strokeStyle="rgba(217,189,139,.16)";ctx.lineWidth=1;ctx.stroke();
   }
+  const visible=graphNodes.filter(visibleGraphNode);
+  visible.forEach(n=>{
+    const v=n.view=project(n.pos);
+    v.r=(n.type==="book"?13:5+Math.min(graphDegree(n)*.6,4))*v.k*(w<540 ? .85 : 1);
+  });
+  for(const {a,b} of graphLinksResolved) {
+    if(!visibleGraphNode(a)||!visibleGraphNode(b))continue;
+    const A=a.view,B=b.view,on=focus===a||focus===b;
+    const gradient=ctx.createLinearGradient(A.x,A.y,B.x,B.y);
+    gradient.addColorStop(0,graphTypes[a.type].color);
+    gradient.addColorStop(1,graphTypes[b.type].color);
+    ctx.globalAlpha=on ? .95 : focus ? .075 : .32+.09*(A.z+B.z);
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);
+    ctx.lineWidth=on?1.8:1;ctx.strokeStyle=gradient;ctx.stroke();
+  }
+  visible.sort((a,b)=>a.view.z-b.view.z);
+  for(const n of visible){
+    const {x,y,r,z}=n.view,color=graphTypes[n.type].color;
+    ctx.globalAlpha=highlighted(n) ? .87+z*.12:.26;
+    const light=ctx.createRadialGradient(x-r*.34,y-r*.42,r*.03,x,y,r);
+    light.addColorStop(0,"#fffced");light.addColorStop(.36,color);light.addColorStop(1,"#142238");
+    ctx.shadowColor=color;ctx.shadowBlur=n===focus?23:8;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=light;ctx.fill();ctx.shadowBlur=0;
+    if(n===focus||n.type==="book"){
+      ctx.strokeStyle=n===focus?"#fff":color;
+      ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.stroke();
+    }
+  }
+  // Give the selected node, its neighbours and the book titles first choice of space.
+  ctx.globalAlpha=1;ctx.textAlign="center";ctx.textBaseline="middle";
+  const boxes=visible.map(({view:v})=>({x:v.x,y:v.y,w:2*v.r+3,h:2*v.r+3}));
+  const priority=n=>n===focus?20:(highlighted(n)?6:0)+(n.type==="book"?4:0)+n.view.z;
+  visible.sort((a,b)=>priority(b)-priority(a));
+  for(const n of visible){
+    const v=n.view;
+    if(!highlighted(n))continue;
+    const text=n.label[language],size=n.type==="book"||n===focus?15:13;
+    ctx.font=`${size}px "FolioControls","PingFang SC","Noto Sans CJK SC",sans-serif`;
+    const width=ctx.measureText(text).width+9;
+    const off=v.r+15;
+    for(const [dx,dy] of [[0,off],[0,-off],[width/2+off-7,0],[-width/2-off+7,0]]) {
+      const b={x:v.x+dx,y:v.y+dy,w:width,h:size+6};
+      if(b.x<width/2||b.x>w-width/2||b.y<12||b.y>h-12)continue;
+      if(n!==focus&&boxes.some(o=>Math.abs(o.x-b.x)<(o.w+b.w)/2&&Math.abs(o.y-b.y)<(o.h+b.h)/2))continue;
+      boxes.push(b);v.label=b;
+      ctx.lineWidth=4;ctx.strokeStyle="#0c172a";ctx.strokeText(text,b.x,b.y);
+      ctx.fillStyle=n===focus?"#ffdf9b":v.z<-.25?"#afbdce":"#faf2e2";
+      ctx.fillText(text,b.x,b.y);break;
+    }
+  }
+  const hint=uiText[language].graphHint;
+  if(!selectedGraphNode && storyEls.graphDetail.textContent!==hint)storyEls.graphDetail.textContent=hint;
 }
 
 function setActiveBook(index, force = false) {
@@ -2080,10 +2002,6 @@ function renderFrame(dt, frameMs, now) {
   const settled = Math.abs(progressTarget - progress) < 0.0004;
   progress += (progressTarget - progress) * Math.min(1, dt * (reduceMotion ? 8 : 1.75));
   updateDom(progress);
-  if (graphView.classList.contains("is-active") && (graphAlpha > 0.061 || graphDraggingNode)) {
-    stepGraphPhysics();
-    drawRelationGraph();
-  }
   if (!renderer) return;
   // While the archive overview covers the screen and the camera has arrived,
   // the 3D scene behind the frosted panel is effectively static: skip rendering.
