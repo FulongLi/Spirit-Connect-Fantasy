@@ -4,9 +4,9 @@
 
 ## 进度（2026-12-25）
 
-- 序言、第 06、07 章：新译，在 `en_md/`。
+- 序言、第 06–11 章：新译，在 `en_md/`。
 - 第 01–05 章（作者亲笔的《月暗之旅》）：沿用已出版英文版的译文（原在 `月球暗面_V2/en_md/` 的 03–06），只按新版的章节拆成五章，文字没有改。段落跟中文一一对应。
-- 第 08–25 章：还没有译。
+- 第 12–25 章：还没有译。
 
 ## 做法
 
@@ -53,3 +53,14 @@
 | 用户协议 | the user agreement | |
 | 写糊了 | written blurry | |
 | 三号，本人 | Number three, the original | |
+| 机构 | the institution | 管双生的那个机构 |
+| 监护室 | the monitoring room | |
+| 备份 | the backup | |
+| 交 / 交付 | hand in / delivered | 月亮那边的回话“不足”是 Insufficient |
+| 记录 | record | 第 09 章“记录一”是 Record One，用现在时、第三人称 |
+| 出口（夹子上的字） | Exit | |
+| 《另一个世界》 | Another World | |
+| 她管记 | she keeps the record | |
+| 吃了没有 | whether you've eaten | 查理的口头禅 |
+| 月亮从前不在那儿 | the Moon didn't use to be there | |
+| 她后来把窗户打开了 | Later on she opened the window. | |
