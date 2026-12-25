@@ -2,8 +2,8 @@
 
 ## 进度（2026-12-25）
 
-- 第 01–16 章：已译，在 `en_md/`，文件名和段落都跟 `zh_md/` 一一对应。
-- 第 17–24 章：还没有译。
+- **全书英文稿齐了**：二十四章，约五万四千个英文词，都在 `en_md/`，文件名和段落都跟 `zh_md/` 一一对应。
+- 还没有做：整本从头通读一遍、请英文母语读者看。
 
 ## 做法
 
@@ -66,3 +66,25 @@
 | 写给海 | Mark it for the sea. | |
 | 你是最好的 | You are the best. | |
 | 不种，放开手就行了 | It is not to be planted. Open your hand. That is all. | |
+| 六份 | six shares | |
+| 闷葫芦 | clam | 瑟恩叫洛安 |
+| 后头没有了 | There isn't anything after. | 瑟恩说的，查理后来对卢博士说的，同一句 |
+| 认识他 | I know him. | 查理始终想不起来 |
+| 小的 | the little one | 种子 |
+| 黄划子 | the yellow skiff | |
+| 掂一掂 / 托住 | weighs you / bears you up | |
+| 没看见的，先不写 | What was not seen is not written yet. | 索勒的规矩 |
+| 话多 | talks a lot | 瑟恩那一行；英文是三个词，第 24 章写的是 three words |
+| 老祁 / 阿樟 | Old Qi / A-Zhang | |
+| 海螺 | the conch | |
+| 我们没有赢，谁都没有。别追了，歇一下吧。 | We didn't win. Nobody did. Stop chasing. Take a rest. | |
+| 你的手其实不难看 | your hands aren't ugly really | 与《月球暗面》第 24 章同一句 |
+| 你在我脑子里，哭得到处都是水 | You are in my head, crying water all over the place. | 与《月球暗面》第 24 章同一句 |
+| 既视感 | déjà vu | |
+| 我来送个信 | I came to deliver a message. | |
+
+## 英文里跟中文不一样的几处
+
+- 第 16 章“自己把火关了”：中文六个字，英文五个词。
+- 第 24 章瑟恩那张表“就两个字，话多”：英文是 three words, talks a lot。
+- 第 19、20 章“洛”字和“法”字的三点水：英文写成 the three drops of water；“法厄同”三个字，英文说 three characters，没有把字形译出来。
