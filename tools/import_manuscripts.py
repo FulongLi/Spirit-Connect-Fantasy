@@ -3,9 +3,10 @@
 
 Reads novels_scripts/<manuscript>/zh_md/NN_标题.md and writes
 novels/<slug>/zh_html/ (the text) and novels/<slug>/en_html/ (same file names).
-While a book has no English translation of the current edition, its English
-pages are short "translation in progress" notices, so that every chapter still
-has a language twin and the language switch keeps working.
+English comes from novels_scripts/<manuscript>/en_md/ (same file names as zh_md).
+A chapter that has no English file yet gets a short "translation in progress"
+notice instead, so every chapter still has a language twin and the language
+switch keeps working while a book is being translated.
 
 It also rewrites the chapter list in novels/<slug>/index.html and fixes the
 prev/next links of the copyright page and the shared author's note.
@@ -34,8 +35,8 @@ BOOKS = {
             ("02_前言：吉姆的自述.html", "前言：吉姆的自述", "Prologue: Jim's Statement", "00"),
         ],
         "en_titles": [
-            "Black Water and Awakening", "The Battlefield Beyond the Gate",
-            "The Sand Road, Rice Field, and Little Girl", "The Blue-Black Sphere", "The Time Well",
+            "Black Water and Awakening", "The Battlefield Beyond the Stone Gate",
+            "The Sand Road, the Rice Field, and the Little Girl", "The Blue-Black Sphere", "The Spacetime Well",
             "June the Sixth", "The First to Wake", "The Monday Meeting", "Record One", "The Backup",
             "One Word Missing", "The Replica", "Perigee", "Three Days", "Professor Cross",
             "The Window", "The Application Form", "The Speed Bump", "Three and a Half Days", "Full Sun",
@@ -136,6 +137,7 @@ def build(slug):
     book = ROOT / "novels" / slug
     src = ROOT / cfg["source"]
     mds = {p.name[:2]: p for p in sorted(src.glob("*.md"))}
+    en_mds = {p.name[:2]: p for p in sorted((src.parent / "en_md").glob("*.md"))}
     chapters = sorted(k for k in mds if k != "00" or not any(f[3] == "00" for f in cfg["front"]))
     assert len(chapters) == len(cfg["en_titles"]), (slug, len(chapters), len(cfg["en_titles"]))
 
@@ -170,6 +172,8 @@ def build(slug):
                 body = "\n".join(f"<p>{html.escape(l, quote=False)}</p>" for l in cfg["new_copyright"][lang])
             elif lang == "zh":
                 body = paragraphs(mds[kind].read_text(encoding="utf-8"))
+            elif kind in en_mds:
+                body = paragraphs(en_mds[kind].read_text(encoding="utf-8"))
             else:
                 body = PENDING + ("\n" + cfg["en_extra"] if cfg.get("en_extra") else "")
             target.write_text(page(lang, title, body, navhtml), encoding="utf-8")
@@ -184,7 +188,8 @@ def build(slug):
     text, n = re.subn(r'(<ol class="chapter-list">\n).*?(\n      </ol>)', lambda m: m.group(1) + rows + m.group(2), text, flags=re.S)
     assert n == 1, f"{slug}: chapter list not found"
     index.write_text(text, encoding="utf-8")
-    print(f"{slug}: {len(items)} pages per language, {len(chapters)} chapters")
+    done = sum(1 for k in chapters if k in en_mds)
+    print(f"{slug}: {len(items)} pages per language, {len(chapters)} chapters, {done} with English")
 
 
 if __name__ == "__main__":
