@@ -4,9 +4,9 @@
 
 ## 进度（2026-12-25）
 
-- 序言、第 06–15 章：新译，在 `en_md/`。
+- 序言、第 06–20 章：新译，在 `en_md/`。
 - 第 01–05 章（作者亲笔的《月暗之旅》）：沿用已出版英文版的译文（原在 `月球暗面_V2/en_md/` 的 03–06），只按新版的章节拆成五章，文字没有改。段落跟中文一一对应。
-- 第 16–25 章：还没有译。
+- 第 21–25 章：还没有译。
 
 ## 做法
 
@@ -75,3 +75,15 @@
 | 你是人类吧？地球人？…… | You are human, aren't you? An Earthling? It has been a very long time since anyone from Earth came here. | 已出版版原句 |
 | 这里是月球啊 | This is the Moon. | 已出版版原句 |
 | 有别的路就走别的路 | If you have any other road, take the other road. | |
+| 渡口 | the ferry | 送东西和人上天的那家公司 |
+| 伊内斯 | Ines | 渡口的女工程师 |
+| 配重 | ballast | |
+| 绿按钮，一点四十 | the green button, one forty | “想吃面了，也可以按”：If you fancy a bowl of noodles, you can press it for that. |
+| 我没有批准 | I have not approved this. | |
+| 我这九年 | These Nine Years of Mine | 第三份报告的题目 |
+| 咸淡正好 | The salt is just right. | 教授吃酱瓜、卢博士吃面，两处同一句 |
+| 铜章 | the brass badge | |
+| 暖风还是坏的 | The heater's still broken. | |
+| 减速带 | the speed bump | |
+| 冰箱不响了 | the refrigerator stopped | |
+| 两点零六分 | six minutes past two | |
