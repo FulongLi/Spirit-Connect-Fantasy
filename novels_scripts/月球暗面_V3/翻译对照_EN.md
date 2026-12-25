@@ -4,9 +4,9 @@
 
 ## 进度（2026-12-25）
 
-- 序言、第 06–11 章：新译，在 `en_md/`。
+- 序言、第 06–15 章：新译，在 `en_md/`。
 - 第 01–05 章（作者亲笔的《月暗之旅》）：沿用已出版英文版的译文（原在 `月球暗面_V2/en_md/` 的 03–06），只按新版的章节拆成五章，文字没有改。段落跟中文一一对应。
-- 第 12–25 章：还没有译。
+- 第 16–25 章：还没有译。
 
 ## 做法
 
@@ -64,3 +64,14 @@
 | 吃了没有 | whether you've eaten | 查理的口头禅 |
 | 月亮从前不在那儿 | the Moon didn't use to be there | |
 | 她后来把窗户打开了 | Later on she opened the window. | |
+| 副本 | the replica | 十六楼搭的假月暗 |
+| 这个是我的 | This one is mine. | 认领的那句话 |
+| 认领 | claim | |
+| 拆掉 | taken apart | |
+| 正本 / 抄件 | the originals / the copies | |
+| 黑潮 | the Black Tide | |
+| 往地下走 | go down underground | 克罗斯教授的母亲 |
+| 那只碗扣在上头 | a bowl turned upside down over it | |
+| 你是人类吧？地球人？…… | You are human, aren't you? An Earthling? It has been a very long time since anyone from Earth came here. | 已出版版原句 |
+| 这里是月球啊 | This is the Moon. | 已出版版原句 |
+| 有别的路就走别的路 | If you have any other road, take the other road. | |
