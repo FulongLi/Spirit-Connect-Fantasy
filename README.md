@@ -9,6 +9,7 @@
 - [番外 · 故事支线](https://fulongli.github.io/Spirit-Connect-Fantasy/#extras)
 - [阅读《月球暗面》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/dark-moon/)
 - [阅读《巨鲸陨落》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/whale-fall/)
+- [阅读《灵猫》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/mystic-cat/)
 - [《黑潮时代》预告](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/black-tide-era/)
 
 ## 关于作者

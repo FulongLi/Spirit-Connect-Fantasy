@@ -193,7 +193,9 @@ window.<camelCaseSlug>Soundtrack = [
 8. 正文来源:章节 HTML 由原稿 Markdown 生成,原稿与网页的对应关系、更新流程见 `docs/MANUSCRIPT_WORKFLOW.md`。
 9. 自检:`node --check assets/reader.js`;首页中英切换、封面切换、音乐播放/列表展开均正常;章节页仅底部导航;运行 README 中的链接检查。
 
-> 说明:四本占位小说(mystic-cat、crimson-cruise、spacetime-labyrinth、where-souls-return)目前仍是「创作中」单页,正式制作时按本规则套用即可;它们的中英封面图已在 `assets/` 备好。
+> 说明:三本占位小说(crimson-cruise、spacetime-labyrinth、where-souls-return)目前仍是「创作中」单页,正式制作时按本规则套用即可;它们的中英封面图已在 `assets/` 备好。
+>
+> 2026-12 起,dark-moon、whale-fall、mystic-cat 三本的中文页由 `tools/import_manuscripts.py` 从 `novels_scripts/` 里的原稿生成。新版还没有英文译稿时,`en_html/` 里每一章是一页同名的「英文翻译中」说明,保证中英文件一一对应;mystic-cat 暂时没有音乐,首页不放播放器。
 
 ---
 

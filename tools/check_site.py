@@ -29,7 +29,8 @@ def resolves(base, href):
 
 
 for dirpath, dirnames, filenames in os.walk(ROOT):
-    dirnames[:] = [d for d in dirnames if d not in (".git", "original-novel-texts", "node_modules")]
+    # novels_scripts/ is the manuscript workspace (old exports included), not the published site.
+    dirnames[:] = [d for d in dirnames if d not in (".git", "original-novel-texts", "node_modules", "novels_scripts")]
     for name in filenames:
         if not name.endswith((".html", ".css")):
             continue
