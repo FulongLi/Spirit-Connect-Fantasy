@@ -1,0 +1,52 @@
+# 《巨鲸陨落》英文翻译对照表
+
+## 进度（2026-12-25）
+
+- 第 01–08 章：已译，在 `en_md/`，文件名和段落都跟 `zh_md/` 一一对应。
+- 第 09–24 章：还没有译。
+
+## 做法
+
+- 查理第一人称，过去时，美式拼写，直引号。口气是一个十八岁男孩在讲，句子短，带点自嘲。
+- 洛安和查理在心里说的话：查理的话不加引号，洛安的话加引号，跟中文一致。
+- 第 07 章（病房）是第三人称，过去时。
+- 人名、族名沿用网站上已有的译法。跟《月球暗面》英文稿共用的说法照用同一句。
+
+## 用词
+
+| 中文 | English | 说明 |
+|---|---|---|
+| 巨鲸陨落 | Whale Fall | 书名 |
+| 查理·黑尔 | Charlie Hale | |
+| 洛安 | Lo'an | “洛是走丢了的水”：lo is water that has lost its way |
+| 瑟恩 | Sern | |
+| 沫 | Mo | |
+| 索勒 / 岚柯 / 汐 / 弦 / 涟 | Soler / Lanke / Xi / Xian / Lian | |
+| 渊民（鱼人） | Abyssals (fish-men) | 鱼人是查理起的叫法 |
+| 鳞裔 | Scale-Kin | 长绿鳞的：the ones with green scales |
+| 日辉族 | Sunbright | |
+| 带翅膀的 / 虫群 | the ones with wings / the swarm | |
+| 灰的 | Gray | “灰的归灰的”：Gray is gray. |
+| 路线员 / 送路的 | route runner | |
+| 路条 | route slip | 线是走法，缺口是时辰：The lines are the way to go. The notches are the timing. |
+| 火网 | fire net | |
+| 网 | the net | 震翼族靠翅膀连在一起 |
+| 翅频 | wing-frequency | |
+| 哑钟 | the mute bell | 《灵猫》里的空钟是 the silent bell，两个不一样 |
+| 息 | breaths | 二十息：twenty breaths |
+| 机甲 | mech | 金环：the ring of gold / gold ring |
+| 听海的人 | the one who listens to the sea | |
+| 水室 | the water room | |
+| 水穹 | the Water Dome | |
+| 四十一步，三级台阶 | forty-one paces, three steps | 《月球暗面》里查理敲的就是这个 |
+| 借过 | excuse me | |
+| 听我数 | Listen to me count. | 与《月球暗面》第 24 章同一句 |
+| 你是哪家的 | Whose family are you? | |
+| 橙子布丁 | orange pudding | |
+| 左手腕内侧敲两下 | knock twice on the inside of the left wrist | |
+| 另一个世界 | Another World | 游戏名 |
+| 矫正中心 / 灵接舱 | the Correction Center / Spirit Connect pod | |
+| 能听见我说话吗 | Can you hear me? | 卢博士 |
+| 咸的 | salt | 查理醒来十四秒说的那一个词 |
+| 你别跟它打架 | Don't fight it. | 查理爸爸教游泳 |
+| 认真跑错路的人，值得救一次 | Someone who runs the wrong way that seriously is worth saving once. | |
