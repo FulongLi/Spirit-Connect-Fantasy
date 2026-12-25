@@ -4,9 +4,10 @@
 
 ## 进度（2026-12-25）
 
-- 序言、第 06–20 章：新译，在 `en_md/`。
-- 第 01–05 章（作者亲笔的《月暗之旅》）：沿用已出版英文版的译文（原在 `月球暗面_V2/en_md/` 的 03–06），只按新版的章节拆成五章，文字没有改。段落跟中文一一对应。
-- 第 21–25 章：还没有译。
+- **全书英文稿齐了**：序言加二十五章，约五万六千个英文词，都在 `en_md/`，文件名和段落都跟 `zh_md/` 一一对应。
+- 序言、第 06–25 章是新译的。
+- 第 01–05 章（作者亲笔的《月暗之旅》）沿用已出版英文版的译文（原在 `月球暗面_V2/en_md/` 的 03–06），只按新版的章节拆成五章，文字没有改。
+- 还没有做：整本从头通读一遍、请英文母语读者看。
 
 ## 做法
 
@@ -87,3 +88,19 @@
 | 减速带 | the speed bump | |
 | 冰箱不响了 | the refrigerator stopped | |
 | 两点零六分 | six minutes past two | |
+| 这一段是我猜的 / 我猜…… | This part is my guess. / My guess is… | 第 21 章 |
+| 门槛 | the doorsill | |
+| 记账 / 上账 | keep accounts / go into the account | “我不上账，我替你拿着”：I don't keep accounts. I'll hold it for you. |
+| 这一页合上 | this page is closed | |
+| 记录没有交齐，这一页就不能合上 | Where the record has not been handed in complete, this page may not be closed. | |
+| 辛苦了 | It must have been hard work. | 插秧的人 |
+| 不要带着情绪进入 | Do not enter with emotion. | 已出版版原句 |
+| 名字最后走 | The name goes last. | |
+| 法厄同 | Phaeton | 跟网站和《巨鲸陨落》的拼法一致 |
+| 你的手其实不难看 | your hands aren't ugly really | 查理跑出来时喊的 |
+| 他叫查理 | His name is Charlie. | 全书最后一句 |
+
+## 英文里跟中文不一样的两处
+
+- **第 23 章数字数**：中文那三句话是二十八个字，差两千九百七十二个。英文那三句是二十二个词，所以英文里写的是 twenty-two，差 two thousand nine hundred and seventy-eight。
+- **第 24、25 章“两个字”**：中文里查理的名字是两个字，英文是一个词，所以写成 one word、the space of one word。
