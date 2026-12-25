@@ -2,8 +2,8 @@
 
 ## 进度（2026-12-25）
 
-- 第 01–08 章：已译，在 `en_md/`，文件名和段落都跟 `zh_md/` 一一对应。
-- 第 09–24 章：还没有译。
+- 第 01–16 章：已译，在 `en_md/`，文件名和段落都跟 `zh_md/` 一一对应。
+- 第 17–24 章：还没有译。
 
 ## 做法
 
@@ -50,3 +50,19 @@
 | 咸的 | salt | 查理醒来十四秒说的那一个词 |
 | 你别跟它打架 | Don't fight it. | 查理爸爸教游泳 |
 | 认真跑错路的人，值得救一次 | Someone who runs the wrong way that seriously is worth saving once. | |
+| 战令塔 | the Command Tower | 战令官：Commander |
+| 地底库 / 管库的 | the vault / Keeper (of the vault) | |
+| 第五颗 / 第三颗 | the fifth / the third | 门槛：the Threshold |
+| 法厄同 | Phaeton | 吉姆讲法厄同那一段与《月球暗面》第 24 章用同一套话 |
+| 雾底 | Fogbottom | 洛安的老家 |
+| 老桓 | Old Huan | 洛安的父亲 |
+| 白的 / 绿的 | the whites / the green ones | |
+| 门 | the gate | 洼地底下通往第三颗的门；洛安家的铁门是 the door |
+| 借出 | On loan | 登记簿上写的 |
+| 你说，我念 | You say it, I'll speak it. | |
+| 打的 / 还打 | They fight. / They still fight. | |
+| 自己把火关了 | shut off the fire himself | 中文六个字，英文是五个词 |
+| 歇一下 | A rest. | 洛安自己添的那个小缺口 |
+| 写给海 | Mark it for the sea. | |
+| 你是最好的 | You are the best. | |
+| 不种，放开手就行了 | It is not to be planted. Open your hand. That is all. | |
