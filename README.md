@@ -10,6 +10,7 @@
 - [阅读《月球暗面》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/dark-moon/)
 - [阅读《巨鲸陨落》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/whale-fall/)
 - [阅读《灵猫》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/mystic-cat/)
+- [阅读《时空迷宫》](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/spacetime-labyrinth/)
 - [《黑潮时代》预告](https://fulongli.github.io/Spirit-Connect-Fantasy/novels/black-tide-era/)
 
 ## 创作档案

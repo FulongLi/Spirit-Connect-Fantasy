@@ -13,6 +13,7 @@ prev/next links of the copyright page and the shared author's note.
 
   python3 tools/import_manuscripts.py            # all books below
   python3 tools/import_manuscripts.py mystic-cat # one book
+  python3 tools/import_manuscripts.py spacetime-labyrinth
 
 Run tools/check_site.py afterwards.
 """
@@ -86,6 +87,29 @@ BOOKS = {
             "Eleven Marks", "The Upright Road", "The One Who Reads", "The Tree by the Well", "Looking Back",
             "A Stranger's Face", "Half Each", "What Is in the Book", "Sand", "Bell Duty", "Something Missing",
             "Leaving", "A Little Lower", "One Circle", "At the Foot of the North Wall",
+        ],
+    },
+    "spacetime-labyrinth": {
+        "source": "novels_scripts/时空迷宫_V1/zh_md",
+        "nav": "wf",
+        "offset": 0,
+        "front": [
+            ("00_书名页与写作说明.html", "版权信息", "Copyright", "copyright"),
+            ("作者序.html", "作者序", "Author's Note", "keep"),
+        ],
+        "new_copyright": {
+            "zh": ["书名：时空迷宫", "作者：李富龙", "版本：网络阅读稿（尚未正式出版）", "© 2026 李富龙", "版权所有，侵权必究。",
+                   "未经作者书面许可，不得以任何形式复制、转载或传播本书内容。"],
+            "en": ["Title: Spacetime Labyrinth", "Author: Fulong Li", "Edition: online reading draft (not yet formally published)",
+                   "© 2026 Fulong Li", "All rights reserved.",
+                   "No part of this book may be reproduced, distributed, or transmitted in any form without the author's written permission."],
+        },
+        "en_titles": [
+            "Late", "That Road", "The Round Hall", "Gunfire", "The Second Time", "Many Times",
+            "Counting Seats", "One More Look", "Headache", "A-Wan", "The Empty Seat", "Late",
+            "Under the Brim", "One Minute Short", "How Many Promises", "The Crossroads", "The Speech",
+            "No More Hurrying", "The Last Afternoon", "What Time Is It Now", "The Last Sentence",
+            "Streetlamps", "What Time Is It",
         ],
     },
 }
